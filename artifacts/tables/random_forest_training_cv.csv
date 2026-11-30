@@ -1,0 +1,8 @@
+fold,average_precision,fit_scope,scoring
+fold_1,0.44371136867340394,training data only,"average_precision, positive class 1"
+fold_2,0.4292375232087617,training data only,"average_precision, positive class 1"
+fold_3,0.42706543752683385,training data only,"average_precision, positive class 1"
+fold_4,0.4233155877287164,training data only,"average_precision, positive class 1"
+fold_5,0.42195563263131747,training data only,"average_precision, positive class 1"
+mean,0.42905710995380664,training data only,"average_precision, positive class 1"
+sample_std,0.008691125707335812,training data only,"average_precision, positive class 1"

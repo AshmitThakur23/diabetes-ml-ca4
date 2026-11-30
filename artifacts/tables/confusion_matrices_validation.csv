@@ -1,0 +1,21 @@
+model,actual_class,predicted_class,count
+Prior Dummy,0,0,32750
+Prior Dummy,0,1,0
+Prior Dummy,1,0,5302
+Prior Dummy,1,1,0
+Logistic Regression,0,0,32066
+Logistic Regression,0,1,684
+Logistic Regression,1,0,4502
+Logistic Regression,1,1,800
+Decision Tree,0,0,31790
+Decision Tree,0,1,960
+Decision Tree,1,0,4346
+Decision Tree,1,1,956
+Gaussian Naive Bayes,0,0,22953
+Gaussian Naive Bayes,0,1,9797
+Gaussian Naive Bayes,1,0,1365
+Gaussian Naive Bayes,1,1,3937
+Linear SVC,0,0,32480
+Linear SVC,0,1,270
+Linear SVC,1,0,4913
+Linear SVC,1,1,389

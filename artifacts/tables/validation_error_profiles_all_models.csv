@@ -1,0 +1,10 @@
+model,false_positives_class_0_predicted_1,false_negatives_class_1_predicted_0,correct_class_0,correct_class_1
+Random Forest,9205,1197,23545,4105
+Gaussian Naive Bayes,9797,1365,22953,3937
+Stacking Classifier,869,4329,31881,973
+Decision Tree,960,4346,31790,956
+Logistic Regression,684,4502,32066,800
+AdaBoost,403,4785,32347,517
+Gradient Boosting,280,4892,32470,410
+Linear SVC,270,4913,32480,389
+Prior Dummy,0,5302,32750,0

@@ -1,0 +1,22 @@
+feature,importance_mean,importance_std,method,validation_rows_sampled,permutation_repeats
+BMI,0.08332770577464974,0.004888553111797202,Validation permutation importance (average precision),5000,5
+GenHlth,0.06404274069865325,0.010238937168709186,Validation permutation importance (average precision),5000,5
+HighBP,0.04621746976812149,0.00525482454661235,Validation permutation importance (average precision),5000,5
+Age,0.027920410715004763,0.005092200725729077,Validation permutation importance (average precision),5000,5
+HighChol,0.026859180160199957,0.011128090507616572,Validation permutation importance (average precision),5000,5
+HeartDiseaseorAttack,0.006588593677513965,0.0017560572829019184,Validation permutation importance (average precision),5000,5
+HvyAlcoholConsump,0.006267542219725053,0.002059164888712925,Validation permutation importance (average precision),5000,5
+DiffWalk,0.002396408648573345,0.0024238054089982344,Validation permutation importance (average precision),5000,5
+Sex,0.0022042150909047154,0.0008448223631222577,Validation permutation importance (average precision),5000,5
+Income,0.0020660091004900184,0.0017794877087653927,Validation permutation importance (average precision),5000,5
+PhysActivity,0.0019230355323565317,0.0006796499164227709,Validation permutation importance (average precision),5000,5
+MentHlth,0.0016189011381902319,0.0005256783394855941,Validation permutation importance (average precision),5000,5
+NoDocbcCost,0.0006764579927508229,0.0006263850721821653,Validation permutation importance (average precision),5000,5
+CholCheck,0.00046952489993457025,0.002530184827579792,Validation permutation importance (average precision),5000,5
+Stroke,0.00024068453789973798,0.0003392771952370314,Validation permutation importance (average precision),5000,5
+AnyHealthcare,0.00019630272698683003,0.0002930183203235209,Validation permutation importance (average precision),5000,5
+Smoker,0.0001729620463677417,0.0004130703135491215,Validation permutation importance (average precision),5000,5
+Veggies,-0.00011952585140639904,0.0004993582745033961,Validation permutation importance (average precision),5000,5
+Fruits,-0.0004022759552807176,0.00030145937172777,Validation permutation importance (average precision),5000,5
+Education,-0.0005768036681188749,0.00018388495912889682,Validation permutation importance (average precision),5000,5
+PhysHlth,-0.0041866169798038255,0.0007894184584591575,Validation permutation importance (average precision),5000,5

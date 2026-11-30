@@ -1,0 +1,396 @@
+import { useState, type FormEvent } from 'react'
+import { ApiError, postPrediction } from '../api'
+import type {
+  ApiHealth,
+  FeatureDefinition,
+  FeatureSchema,
+  PredictionPayload,
+  PredictionResponse,
+} from '../types'
+import ResultPanel from './ResultPanel'
+
+interface PredictionFormProps {
+  apiBaseUrl: string
+  health: ApiHealth
+  schema: FeatureSchema
+}
+
+type FieldErrors = Record<string, string>
+
+const GROUPS: Array<{
+  type: FeatureDefinition['type']
+  title: string
+  description: string
+  index: string
+}> = [
+  {
+    type: 'binary',
+    title: 'Health & lifestyle indicators',
+    description: 'Select the original survey response code for each indicator.',
+    index: '01',
+  },
+  {
+    type: 'ordinal',
+    title: 'Survey categories',
+    description: 'These ordered values remain source codes; they are not clinical measurements.',
+    index: '02',
+  },
+  {
+    type: 'numeric/count',
+    title: 'Numeric & day counts',
+    description: 'Enter finite numbers. Observed training ranges are descriptive, not medical limits.',
+    index: '03',
+  },
+]
+
+function getBinaryChoiceLabels(description: string): Map<number, string> {
+  const match = description.match(/0\s*=\s*(.*?)\s+1\s*=\s*(.*)$/i)
+  if (!match) return new Map()
+  return new Map([
+    [0, match[1].trim()],
+    [1, match[2].trim()],
+  ])
+}
+
+function validateInputs(
+  schema: FeatureSchema,
+  values: Record<string, string>,
+): { errors: FieldErrors; payload: PredictionPayload } {
+  const errors: FieldErrors = {}
+  const payload: PredictionPayload = {}
+
+  for (const feature of schema.features) {
+    const rawValue = values[feature.name]?.trim()
+    if (!rawValue) {
+      errors[feature.name] = 'This field is required.'
+      continue
+    }
+
+    const value = Number(rawValue)
+    if (!Number.isFinite(value)) {
+      errors[feature.name] = 'Enter a finite number.'
+      continue
+    }
+
+    if (
+      (feature.type === 'binary' || feature.type === 'ordinal') &&
+      (!Number.isInteger(value) || !feature.allowed_values?.includes(value))
+    ) {
+      errors[feature.name] = `Choose one of the documented codes: ${feature.allowed_values?.join(', ')}.`
+      continue
+    }
+
+    payload[feature.name] = value
+  }
+  return { errors, payload }
+}
+
+function syntheticExample(schema: FeatureSchema): Record<string, string> {
+  return Object.fromEntries(
+    schema.features.map((feature) => {
+      if (feature.allowed_values?.length) {
+        return [feature.name, String(feature.allowed_values[0])]
+      }
+      const range = feature.observed_range
+      if (range && range.length === 2) {
+        return [feature.name, String(Math.round((range[0] + range[1]) / 2))]
+      }
+      return [feature.name, '']
+    }),
+  )
+}
+
+function validationErrorsFromApi(error: ApiError, schema: FeatureSchema): FieldErrors {
+  if (error.status !== 422) return {}
+  const payload = error.payload
+  if (typeof payload !== 'object' || payload === null || !('detail' in payload)) return {}
+  if (!Array.isArray(payload.detail)) return {}
+
+  const knownFields = new Set(schema.feature_order)
+  const fieldErrors: FieldErrors = {}
+  for (const item of payload.detail) {
+    if (typeof item !== 'object' || item === null || !('loc' in item)) continue
+    const location = item.loc
+    if (
+      Array.isArray(location) &&
+      typeof location[location.length - 1] === 'string' &&
+      knownFields.has(location[location.length - 1]) &&
+      'msg' in item &&
+      typeof item.msg === 'string'
+    ) {
+      fieldErrors[location[location.length - 1]] = item.msg
+    }
+  }
+  return fieldErrors
+}
+
+function readableApiError(error: unknown): string {
+  if (error instanceof ApiError && error.status === 422) {
+    return 'The API rejected one or more values. Review the highlighted fields and try again.'
+  }
+  if (error instanceof Error) return error.message
+  return 'The prediction request could not be completed. Please try again.'
+}
+
+function FeatureField({
+  feature,
+  value,
+  error,
+  onChange,
+}: {
+  feature: FeatureDefinition
+  value: string
+  error?: string
+  onChange: (name: string, value: string) => void
+}) {
+  const fieldId = `feature-${feature.name}`
+  const hintId = `${fieldId}-hint`
+  const errorId = `${fieldId}-error`
+  const describedBy = error ? `${hintId} ${errorId}` : hintId
+
+  return (
+    <div className={`feature-field ${error ? 'has-error' : ''}`}>
+      <label htmlFor={fieldId}>
+        <span className="field-label">{feature.label}</span>
+        <span className="field-code">{feature.name}</span>
+      </label>
+
+      {feature.type === 'numeric/count' ? (
+        <input
+          id={fieldId}
+          name={feature.name}
+          type="number"
+          step="any"
+          inputMode="decimal"
+          autoComplete="off"
+          value={value}
+          onChange={(event) => onChange(feature.name, event.target.value)}
+          aria-invalid={Boolean(error)}
+          aria-describedby={describedBy}
+          required
+        />
+      ) : (
+        <select
+          id={fieldId}
+          name={feature.name}
+          value={value}
+          onChange={(event) => onChange(feature.name, event.target.value)}
+          aria-invalid={Boolean(error)}
+          aria-describedby={describedBy}
+          required
+        >
+          <option value="">Choose a source code</option>
+          {(feature.allowed_values ?? []).map((option) => {
+            const binaryLabel =
+              feature.type === 'binary'
+                ? getBinaryChoiceLabels(feature.description).get(option)
+                : undefined
+            const label =
+              feature.type === 'ordinal'
+                ? `Code ${option}`
+                : binaryLabel
+                  ? `${option} — ${binaryLabel}`
+                  : `Code ${option}`
+            return (
+              <option key={option} value={option}>
+                {label}
+              </option>
+            )
+          })}
+        </select>
+      )}
+
+      <p className="field-hint" id={hintId}>
+        {feature.description}
+        {feature.type === 'numeric/count' &&
+          feature.observed_range &&
+          ` Training data observed: ${feature.observed_range[0]}–${feature.observed_range[1]} (reference only).`}
+      </p>
+      {error && (
+        <p className="field-error" id={errorId} role="alert">
+          {error}
+        </p>
+      )}
+    </div>
+  )
+}
+
+function PredictionForm({ apiBaseUrl, health, schema }: PredictionFormProps) {
+  const [values, setValues] = useState<Record<string, string>>({})
+  const [errors, setErrors] = useState<FieldErrors>({})
+  const [response, setResponse] = useState<PredictionResponse | null>(null)
+  const [requestError, setRequestError] = useState<string | null>(null)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [isExampleLoaded, setIsExampleLoaded] = useState(false)
+
+  function updateField(name: string, value: string) {
+    setValues((current) => ({ ...current, [name]: value }))
+    setErrors((current) => {
+      const next = { ...current }
+      delete next[name]
+      return next
+    })
+    setResponse(null)
+    setRequestError(null)
+    setIsExampleLoaded(false)
+  }
+
+  function resetForm() {
+    setValues({})
+    setErrors({})
+    setResponse(null)
+    setRequestError(null)
+    setIsExampleLoaded(false)
+  }
+
+  async function submitPrediction(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const validation = validateInputs(schema, values)
+    setErrors(validation.errors)
+    setRequestError(null)
+    setResponse(null)
+    if (Object.keys(validation.errors).length > 0) {
+      const firstInvalidField = Object.keys(validation.errors)[0]
+      document.getElementById(`feature-${firstInvalidField}`)?.focus()
+      return
+    }
+
+    setIsSubmitting(true)
+    try {
+      const prediction = await postPrediction(validation.payload)
+      setResponse(prediction)
+    } catch (error) {
+      if (error instanceof ApiError) {
+        const serverErrors = validationErrorsFromApi(error, schema)
+        if (Object.keys(serverErrors).length > 0) setErrors(serverErrors)
+      }
+      setRequestError(readableApiError(error))
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
+  return (
+    <div className="workspace-grid">
+      <div className="form-column">
+        <div className="form-card">
+          <div className="form-card-heading">
+            <div>
+              <p className="eyebrow">Input panel</p>
+              <h3>Survey feature values</h3>
+              <p className="card-intro">
+                Complete each field using the original survey codes. Nothing is saved after you
+                leave this page.
+              </p>
+            </div>
+            <span className="required-note">
+              <span aria-hidden="true">*</span> Required
+            </span>
+          </div>
+
+          <div className="form-tools">
+            <button
+              className="button button-tertiary"
+              onClick={() => {
+                setValues(syntheticExample(schema))
+                setErrors({})
+                setResponse(null)
+                setRequestError(null)
+                setIsExampleLoaded(true)
+              }}
+              type="button"
+              disabled={isSubmitting}
+            >
+              <span aria-hidden="true">✦</span>
+              Load synthetic example
+            </button>
+            <button
+              className="text-button"
+              onClick={resetForm}
+              type="button"
+              disabled={isSubmitting}
+            >
+              Reset fields
+            </button>
+          </div>
+
+          {isExampleLoaded && (
+            <p className="example-notice" role="status">
+              Synthetic values only — this example does not represent a person or a medical
+              assessment. Submit to request an actual model output.
+            </p>
+          )}
+
+          {requestError && (
+            <div className="request-error" role="alert">
+              <strong>Prediction unavailable</strong>
+              <p>{requestError}</p>
+            </div>
+          )}
+
+          <form onSubmit={submitPrediction} noValidate autoComplete="off">
+            {GROUPS.map((group) => {
+              const features = schema.features.filter((feature) => feature.type === group.type)
+              if (!features.length) return null
+              return (
+                <fieldset className="feature-group" key={group.type}>
+                  <legend>
+                    <span className="group-index">{group.index}</span>
+                    <span>
+                      <strong>{group.title}</strong>
+                      <small>{group.description}</small>
+                    </span>
+                  </legend>
+                  <div className="feature-grid">
+                    {features.map((feature) => (
+                      <FeatureField
+                        error={errors[feature.name]}
+                        feature={feature}
+                        key={feature.name}
+                        onChange={updateField}
+                        value={values[feature.name] ?? ''}
+                      />
+                    ))}
+                  </div>
+                </fieldset>
+              )
+            })}
+
+            <div className="form-submit-row">
+              <p>
+                {schema.features.length} required model features · Sent to{' '}
+                <code>{apiBaseUrl}</code>
+              </p>
+              <button
+                className="button button-primary submit-button"
+                disabled={isSubmitting}
+                id="predict-submit"
+                type="submit"
+              >
+                {isSubmitting ? (
+                  <>
+                    <span className="loading-spinner spinner-light" aria-hidden="true" />
+                    Requesting prediction…
+                  </>
+                ) : (
+                  <>
+                    Run model
+                    <span aria-hidden="true">→</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <ResultPanel
+        health={health}
+        isSubmitting={isSubmitting}
+        response={response}
+      />
+    </div>
+  )
+}
+
+export default PredictionForm

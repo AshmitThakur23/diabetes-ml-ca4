@@ -1,0 +1,16 @@
+check,value
+raw rows before checks,253680
+rows after checks (no cleaning performed),253680
+rows removed,0
+raw columns including ID and target,23
+model features (ID excluded),21
+total missing cells,0
+duplicate raw rows including IDs,0
+duplicate feature+target rows excluding IDs,24206
+unique ID values,253680
+duplicate ID rows,0
+ID missing cells,0
+invalid binary feature columns,0
+invalid documented ordinal-code values,0
+non-numeric columns,0
+non-finite numeric values,0

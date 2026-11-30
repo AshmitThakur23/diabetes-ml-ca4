@@ -1,0 +1,186 @@
+{
+  "model_name": "Random Forest",
+  "model_type": "sklearn.ensemble.RandomForestClassifier inside a fitted sklearn Pipeline",
+  "pipeline_file": "model_pipeline.joblib",
+  "feature_order": [
+    "HighBP",
+    "HighChol",
+    "CholCheck",
+    "BMI",
+    "Smoker",
+    "Stroke",
+    "HeartDiseaseorAttack",
+    "PhysActivity",
+    "Fruits",
+    "Veggies",
+    "HvyAlcoholConsump",
+    "AnyHealthcare",
+    "NoDocbcCost",
+    "GenHlth",
+    "MentHlth",
+    "PhysHlth",
+    "DiffWalk",
+    "Sex",
+    "Age",
+    "Education",
+    "Income"
+  ],
+  "target_name": "Diabetes_binary",
+  "target_labels": {
+    "0": "no diabetes",
+    "1": "prediabetes or diabetes"
+  },
+  "positive_class": 1,
+  "threshold": 0.61,
+  "threshold_selection": {
+    "method": "Maximize F1 on validation over thresholds 0.05 to 0.95 in 0.01 steps; ties choose the threshold closest to 0.5.",
+    "reference_threshold": 0.5,
+    "clinically_validated": false,
+    "validation_metrics_selected_threshold": {
+      "threshold": 0.61,
+      "accuracy": 0.7986176810680122,
+      "balanced_accuracy": 0.730861676855342,
+      "precision": 0.37048820625342843,
+      "recall": 0.6369294605809128,
+      "f1": 0.4684747173475758,
+      "roc_auc": 0.8243701008693248,
+      "average_precision": 0.42222723268736234,
+      "true_negative": 27012,
+      "false_positive": 5738,
+      "false_negative": 1925,
+      "true_positive": 3377
+    },
+    "validation_metrics_reference_0_5": {
+      "threshold": 0.5,
+      "accuracy": 0.7266372332597498,
+      "balanced_accuracy": 0.7465837175083002,
+      "precision": 0.30841472577009765,
+      "recall": 0.7742361373066767,
+      "f1": 0.44111326026219644,
+      "roc_auc": 0.8243701008693248,
+      "average_precision": 0.42222723268736234,
+      "true_negative": 23545,
+      "false_positive": 9205,
+      "false_negative": 1197,
+      "true_positive": 4105
+    }
+  },
+  "random_seed": 42,
+  "dataset_source": {
+    "name": "CDC Diabetes Health Indicators",
+    "uci_dataset_id": 891,
+    "source_url": "https://archive.ics.uci.edu/dataset/891/cdc%2Bdiabetes%2Bhealth%2Bindicators",
+    "citation": "CDC Diabetes Health Indicators. UCI Machine Learning Repository, dataset 891. https://archive.ics.uci.edu/dataset/891/cdc%2Bdiabetes%2Bhealth%2Bindicators.",
+    "retrieved_at": "2026-11-30T21:36:23+05:30"
+  },
+  "training_date_utc": "2026-11-30T19:30:37.806782+00:00",
+  "scikit_learn_version": "1.9.1",
+  "model_parameters": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": "balanced_subsample",
+    "criterion": "gini",
+    "max_depth": 14,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 50,
+    "min_samples_split": 100,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 100,
+    "n_jobs": 2,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "calibration_details": "RandomForestClassifier exposes predict_proba; no separate calibration wrapper was used.",
+  "split_row_counts": {
+    "train": 177576,
+    "validation": 38052,
+    "test": 38052
+  },
+  "cross_validation_training_only": {
+    "method": "5-fold StratifiedKFold",
+    "scoring": "average_precision, positive class 1",
+    "fold_scores": [
+      0.44371136867340394,
+      0.4292375232087617,
+      0.42706543752683385,
+      0.4233155877287164,
+      0.42195563263131747
+    ],
+    "mean": 0.42905710995380664,
+    "sample_standard_deviation": 0.008691125707335812
+  },
+  "validation_metrics": {
+    "threshold": 0.61,
+    "accuracy": 0.7986176810680122,
+    "balanced_accuracy": 0.730861676855342,
+    "precision": 0.37048820625342843,
+    "recall": 0.6369294605809128,
+    "f1": 0.4684747173475758,
+    "roc_auc": 0.8243701008693248,
+    "average_precision": 0.42222723268736234,
+    "true_negative": 27012,
+    "false_positive": 5738,
+    "false_negative": 1925,
+    "true_positive": 3377
+  },
+  "test_metrics_final_locked_model": {
+    "threshold": 0.61,
+    "accuracy": 0.7986176810680122,
+    "balanced_accuracy": 0.7254871703318062,
+    "precision": 0.36852656197794853,
+    "recall": 0.6241041116559789,
+    "f1": 0.46341292626566766,
+    "roc_auc": 0.8266638341861489,
+    "average_precision": 0.4244140134648699,
+    "true_negative": 27080,
+    "false_positive": 5670,
+    "false_negative": 1993,
+    "true_positive": 3309
+  },
+  "test_classification_report": {
+    "0: no diabetes": {
+      "precision": 0.9314484229353696,
+      "recall": 0.8268702290076336,
+      "f1-score": 0.8760493667405335,
+      "support": 32750.0
+    },
+    "1: prediabetes or diabetes": {
+      "precision": 0.36852656197794853,
+      "recall": 0.6241041116559789,
+      "f1-score": 0.46341292626566766,
+      "support": 5302.0
+    },
+    "accuracy": 0.7986176810680122,
+    "macro avg": {
+      "precision": 0.6499874924566591,
+      "recall": 0.7254871703318062,
+      "f1-score": 0.6697311465031006,
+      "support": 38052.0
+    },
+    "weighted avg": {
+      "precision": 0.8530133418148963,
+      "recall": 0.7986176810680122,
+      "f1-score": 0.8185544017610911,
+      "support": 38052.0
+    }
+  },
+  "test_confusion_matrix_labels_0_then_1": [
+    [
+      27080,
+      5670
+    ],
+    [
+      1993,
+      3309
+    ]
+  ],
+  "fit_scope": "Fitted on training split only; validation used for model/threshold selection; test used for final evaluation only in this stage.",
+  "test_holdout_caveat": "Earlier full-dataset EDA included rows later assigned to the test split, so this is not a pristine blind holdout. The test metrics are descriptive and should not be presented as an unbiased external estimate.",
+  "interpretation_scope": "Academic survey-based classification of the dataset label; not a diagnosis, medical advice, clinical risk score, or prediction of future disease."
+}

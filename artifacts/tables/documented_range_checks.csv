@@ -1,0 +1,5 @@
+feature,documented_minimum,documented_maximum,observed_minimum,observed_maximum,invalid_value_count
+GenHlth,1,5,1,5,0
+Age,1,13,1,13,0
+Education,1,6,1,6,0
+Income,1,8,1,8,0

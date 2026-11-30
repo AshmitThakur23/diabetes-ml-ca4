@@ -1,0 +1,22 @@
+feature,group,dtype,uci_type,observed_minimum,observed_maximum,observed_unique_count,uci_description
+HighBP,binary,int64,Binary,0,1,2,0 = no high BP 1 = high BP
+HighChol,binary,int64,Binary,0,1,2,0 = no high cholesterol 1 = high cholesterol
+CholCheck,binary,int64,Binary,0,1,2,0 = no cholesterol check in 5 years 1 = yes cholesterol check in 5 years
+BMI,numeric/count,int64,Integer,12,98,84,Body Mass Index
+Smoker,binary,int64,Binary,0,1,2,Have you smoked at least 100 cigarettes in your entire life? [Note: 5 packs = 100 cigarettes] 0 = no 1 = yes
+Stroke,binary,int64,Binary,0,1,2,(Ever told) you had a stroke. 0 = no 1 = yes
+HeartDiseaseorAttack,binary,int64,Binary,0,1,2,coronary heart disease (CHD) or myocardial infarction (MI) 0 = no 1 = yes
+PhysActivity,binary,int64,Binary,0,1,2,physical activity in past 30 days - not including job 0 = no 1 = yes
+Fruits,binary,int64,Binary,0,1,2,Consume Fruit 1 or more times per day 0 = no 1 = yes
+Veggies,binary,int64,Binary,0,1,2,Consume Vegetables 1 or more times per day 0 = no 1 = yes
+HvyAlcoholConsump,binary,int64,Binary,0,1,2,Heavy drinkers (adult men having more than 14 drinks per week and adult women having more than 7 drinks per week) 0 = no 1 = yes
+AnyHealthcare,binary,int64,Binary,0,1,2,"Have any kind of health care coverage, including health insurance, prepaid plans such as HMO, etc. 0 = no 1 = yes"
+NoDocbcCost,binary,int64,Binary,0,1,2,Was there a time in the past 12 months when you needed to see a doctor but could not because of cost? 0 = no 1 = yes
+GenHlth,ordinal,int64,Integer,1,5,5,Would you say that in general your health is: scale 1-5 1 = excellent 2 = very good 3 = good 4 = fair 5 = poor
+MentHlth,numeric/count,int64,Integer,0,30,31,"Now thinking about your mental health, which includes stress, depression, and problems with emotions, for how many days during the past 30 days was your mental health not good? scale 1-30 days"
+PhysHlth,numeric/count,int64,Integer,0,30,31,"Now thinking about your physical health, which includes physical illness and injury, for how many days during the past 30 days was your physical health not good? scale 1-30 days"
+DiffWalk,binary,int64,Binary,0,1,2,Do you have serious difficulty walking or climbing stairs? 0 = no 1 = yes
+Sex,binary,int64,Binary,0,1,2,0 = female 1 = male
+Age,ordinal,int64,Integer,1,13,13,13-level age category (_AGEG5YR see codebook) 1 = 18-24 9 = 60-64 13 = 80 or older
+Education,ordinal,int64,Integer,1,6,6,Education level (EDUCA see codebook) scale 1-6 1 = Never attended school or only kindergarten 2 = Grades 1 through 8 (Elementary) 3 = Grades 9 through 11 (Some high school) 4 = Grade 12 or GED (High school graduate) 5 = College 1 year to 3 years (Some college or technical school) 6 = College 4 years or more (College graduate)
+Income,ordinal,int64,Integer,1,8,8,"Income scale (INCOME2 see codebook) scale 1-8 1 = less than $10,000 5 = less than $35,000 8 = $75,000 or more"

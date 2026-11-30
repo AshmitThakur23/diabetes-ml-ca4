@@ -1,0 +1,12 @@
+check,passed_or_value
+train/validation/test row indices are pairwise disjoint,True
+all source rows appear in exactly one split,True
+stratified class-1 share deviation below 0.5 percentage points,True
+all split feature names and order match UCI metadata,True
+scale-sensitive preprocessing fit on training only,True
+tree-oriented preprocessing fit on training only,True
+validation transformed by fitted preprocessing,True
+test passed to any preprocessing fit,False
+test passed to any preprocessing transform,False
+search/tuning/threshold objects created in this phase,False
+DummyClassifier baseline fitted in this phase,False

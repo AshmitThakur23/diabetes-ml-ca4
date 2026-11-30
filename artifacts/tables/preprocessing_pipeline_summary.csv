@@ -1,0 +1,3 @@
+pipeline,numeric_steps,binary_ordinal_steps,fit_split,validation_action,test_action,train_transformed_shape,validation_transformed_shape,output_feature_count
+scale-sensitive,median imputer -> StandardScaler,most-frequent imputer -> OneHotEncoder(handle_unknown='ignore'),train only,transform only,not transformed,"(177576, 63)","(38052, 63)",63
+tree-oriented,median imputer; no scaler,most-frequent imputer; preserve numeric codes,train only,transform only,not transformed,"(177576, 21)","(38052, 21)",21

@@ -1,0 +1,53 @@
+Prior Dummy
+                             precision    recall  f1-score   support
+
+            0 - no diabetes     0.8607    1.0000    0.9251     32750
+1 - prediabetes or diabetes     0.0000    0.0000    0.0000      5302
+
+                   accuracy                         0.8607     38052
+                  macro avg     0.4303    0.5000    0.4626     38052
+               weighted avg     0.7407    0.8607    0.7962     38052
+
+
+Logistic Regression
+                             precision    recall  f1-score   support
+
+            0 - no diabetes     0.8769    0.9791    0.9252     32750
+1 - prediabetes or diabetes     0.5391    0.1509    0.2358      5302
+
+                   accuracy                         0.8637     38052
+                  macro avg     0.7080    0.5650    0.5805     38052
+               weighted avg     0.8298    0.8637    0.8291     38052
+
+
+Decision Tree
+                             precision    recall  f1-score   support
+
+            0 - no diabetes     0.8797    0.9707    0.9230     32750
+1 - prediabetes or diabetes     0.4990    0.1803    0.2649      5302
+
+                   accuracy                         0.8606     38052
+                  macro avg     0.6893    0.5755    0.5939     38052
+               weighted avg     0.8267    0.8606    0.8313     38052
+
+
+Gaussian Naive Bayes
+                             precision    recall  f1-score   support
+
+            0 - no diabetes     0.9439    0.7009    0.8044     32750
+1 - prediabetes or diabetes     0.2867    0.7425    0.4136      5302
+
+                   accuracy                         0.7067     38052
+                  macro avg     0.6153    0.7217    0.6090     38052
+               weighted avg     0.8523    0.7067    0.7500     38052
+
+
+Linear SVC
+                             precision    recall  f1-score   support
+
+            0 - no diabetes     0.8686    0.9918    0.9261     32750
+1 - prediabetes or diabetes     0.5903    0.0734    0.1305      5302
+
+                   accuracy                         0.8638     38052
+                  macro avg     0.7295    0.5326    0.5283     38052
+               weighted avg     0.8298    0.8638    0.8153     38052

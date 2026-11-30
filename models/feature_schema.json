@@ -1,0 +1,777 @@
+{
+  "schema_version": 2,
+  "dataset": {
+    "name": "CDC Diabetes Health Indicators",
+    "uci_dataset_id": 891,
+    "source_url": "https://archive.ics.uci.edu/dataset/891/cdc%2Bdiabetes%2Bhealth%2Bindicators",
+    "source_citation": "CDC Diabetes Health Indicators. UCI Machine Learning Repository, dataset 891. https://archive.ics.uci.edu/dataset/891/cdc%2Bdiabetes%2Bhealth%2Bindicators.",
+    "retrieved_at": "2026-11-30T21:36:23+05:30",
+    "raw_row_count": 253680,
+    "acknowledgement": "CDC Diabetes Health Indicators dataset, distributed through the UCI Machine Learning Repository; consult the current UCI page for license and acknowledgement requirements."
+  },
+  "target": {
+    "name": "Diabetes_binary",
+    "dtype": "int64",
+    "meaning": {
+      "0": "no diabetes",
+      "1": "prediabetes or diabetes"
+    },
+    "allowed_values": [
+      0,
+      1
+    ]
+  },
+  "excluded_columns": {
+    "ID": "Source row identifier; audit only, not a predictor.",
+    "Diabetes_binary": "Outcome label; kept in y and excluded from predictor inputs."
+  },
+  "feature_order": [
+    "HighBP",
+    "HighChol",
+    "CholCheck",
+    "BMI",
+    "Smoker",
+    "Stroke",
+    "HeartDiseaseorAttack",
+    "PhysActivity",
+    "Fruits",
+    "Veggies",
+    "HvyAlcoholConsump",
+    "AnyHealthcare",
+    "NoDocbcCost",
+    "GenHlth",
+    "MentHlth",
+    "PhysHlth",
+    "DiffWalk",
+    "Sex",
+    "Age",
+    "Education",
+    "Income"
+  ],
+  "feature_groups": {
+    "binary": [
+      "HighBP",
+      "HighChol",
+      "CholCheck",
+      "Smoker",
+      "Stroke",
+      "HeartDiseaseorAttack",
+      "PhysActivity",
+      "Fruits",
+      "Veggies",
+      "HvyAlcoholConsump",
+      "AnyHealthcare",
+      "NoDocbcCost",
+      "DiffWalk",
+      "Sex"
+    ],
+    "ordinal": [
+      "GenHlth",
+      "Age",
+      "Education",
+      "Income"
+    ],
+    "numeric_count": [
+      "BMI",
+      "MentHlth",
+      "PhysHlth"
+    ]
+  },
+  "feature_schema_scope": "UCI metadata plus training-split observed values; test features are not used to fit preprocessing.",
+  "features": [
+    {
+      "name": "HighBP",
+      "human_readable_label": "High blood pressure indicator",
+      "feature_type": "binary",
+      "dtype": "int64",
+      "group": "binary",
+      "uci_role": "Feature",
+      "uci_type": "Binary",
+      "description": "0 = no high BP 1 = high BP",
+      "units": null,
+      "allowed_values": [
+        0,
+        1
+      ],
+      "training_observed_unique_count": 2,
+      "training_observed_values": [
+        0,
+        1
+      ],
+      "training_observed_range": [
+        0,
+        1
+      ],
+      "validation_rule": "Accept only source-coded 0 or 1 values; missing values are imputed within the fitted pipeline."
+    },
+    {
+      "name": "HighChol",
+      "human_readable_label": "High cholesterol indicator",
+      "feature_type": "binary",
+      "dtype": "int64",
+      "group": "binary",
+      "uci_role": "Feature",
+      "uci_type": "Binary",
+      "description": "0 = no high cholesterol 1 = high cholesterol",
+      "units": null,
+      "allowed_values": [
+        0,
+        1
+      ],
+      "training_observed_unique_count": 2,
+      "training_observed_values": [
+        0,
+        1
+      ],
+      "training_observed_range": [
+        0,
+        1
+      ],
+      "validation_rule": "Accept only source-coded 0 or 1 values; missing values are imputed within the fitted pipeline."
+    },
+    {
+      "name": "CholCheck",
+      "human_readable_label": "Cholesterol check in the previous five years",
+      "feature_type": "binary",
+      "dtype": "int64",
+      "group": "binary",
+      "uci_role": "Feature",
+      "uci_type": "Binary",
+      "description": "0 = no cholesterol check in 5 years 1 = yes cholesterol check in 5 years",
+      "units": null,
+      "allowed_values": [
+        0,
+        1
+      ],
+      "training_observed_unique_count": 2,
+      "training_observed_values": [
+        0,
+        1
+      ],
+      "training_observed_range": [
+        0,
+        1
+      ],
+      "validation_rule": "Accept only source-coded 0 or 1 values; missing values are imputed within the fitted pipeline."
+    },
+    {
+      "name": "BMI",
+      "human_readable_label": "Body Mass Index",
+      "feature_type": "numeric/count",
+      "dtype": "int64",
+      "group": "numeric/count",
+      "uci_role": "Feature",
+      "uci_type": "Integer",
+      "description": "Body Mass Index",
+      "units": null,
+      "allowed_values": null,
+      "training_observed_unique_count": 80,
+      "training_observed_values": null,
+      "training_observed_range": [
+        12,
+        98
+      ],
+      "validation_rule": "Require finite numeric input; do not apply an invented clinical cutoff. Missing values are median-imputed within the fitted pipeline. The recorded training range is descriptive, not an enforced clinical limit."
+    },
+    {
+      "name": "Smoker",
+      "human_readable_label": "Lifetime 100-cigarette smoking indicator",
+      "feature_type": "binary",
+      "dtype": "int64",
+      "group": "binary",
+      "uci_role": "Feature",
+      "uci_type": "Binary",
+      "description": "Have you smoked at least 100 cigarettes in your entire life? [Note: 5 packs = 100 cigarettes] 0 = no 1 = yes",
+      "units": null,
+      "allowed_values": [
+        0,
+        1
+      ],
+      "training_observed_unique_count": 2,
+      "training_observed_values": [
+        0,
+        1
+      ],
+      "training_observed_range": [
+        0,
+        1
+      ],
+      "validation_rule": "Accept only source-coded 0 or 1 values; missing values are imputed within the fitted pipeline."
+    },
+    {
+      "name": "Stroke",
+      "human_readable_label": "Ever told of a stroke indicator",
+      "feature_type": "binary",
+      "dtype": "int64",
+      "group": "binary",
+      "uci_role": "Feature",
+      "uci_type": "Binary",
+      "description": "(Ever told) you had a stroke. 0 = no 1 = yes",
+      "units": null,
+      "allowed_values": [
+        0,
+        1
+      ],
+      "training_observed_unique_count": 2,
+      "training_observed_values": [
+        0,
+        1
+      ],
+      "training_observed_range": [
+        0,
+        1
+      ],
+      "validation_rule": "Accept only source-coded 0 or 1 values; missing values are imputed within the fitted pipeline."
+    },
+    {
+      "name": "HeartDiseaseorAttack",
+      "human_readable_label": "Coronary heart disease or myocardial infarction indicator",
+      "feature_type": "binary",
+      "dtype": "int64",
+      "group": "binary",
+      "uci_role": "Feature",
+      "uci_type": "Binary",
+      "description": "coronary heart disease (CHD) or myocardial infarction (MI) 0 = no 1 = yes",
+      "units": null,
+      "allowed_values": [
+        0,
+        1
+      ],
+      "training_observed_unique_count": 2,
+      "training_observed_values": [
+        0,
+        1
+      ],
+      "training_observed_range": [
+        0,
+        1
+      ],
+      "validation_rule": "Accept only source-coded 0 or 1 values; missing values are imputed within the fitted pipeline."
+    },
+    {
+      "name": "PhysActivity",
+      "human_readable_label": "Physical activity in the past 30 days, excluding activity at work",
+      "feature_type": "binary",
+      "dtype": "int64",
+      "group": "binary",
+      "uci_role": "Feature",
+      "uci_type": "Binary",
+      "description": "physical activity in past 30 days - not including job 0 = no 1 = yes",
+      "units": null,
+      "allowed_values": [
+        0,
+        1
+      ],
+      "training_observed_unique_count": 2,
+      "training_observed_values": [
+        0,
+        1
+      ],
+      "training_observed_range": [
+        0,
+        1
+      ],
+      "validation_rule": "Accept only source-coded 0 or 1 values; missing values are imputed within the fitted pipeline."
+    },
+    {
+      "name": "Fruits",
+      "human_readable_label": "Fruit consumption at least once daily",
+      "feature_type": "binary",
+      "dtype": "int64",
+      "group": "binary",
+      "uci_role": "Feature",
+      "uci_type": "Binary",
+      "description": "Consume Fruit 1 or more times per day 0 = no 1 = yes",
+      "units": null,
+      "allowed_values": [
+        0,
+        1
+      ],
+      "training_observed_unique_count": 2,
+      "training_observed_values": [
+        0,
+        1
+      ],
+      "training_observed_range": [
+        0,
+        1
+      ],
+      "validation_rule": "Accept only source-coded 0 or 1 values; missing values are imputed within the fitted pipeline."
+    },
+    {
+      "name": "Veggies",
+      "human_readable_label": "Vegetable consumption at least once daily",
+      "feature_type": "binary",
+      "dtype": "int64",
+      "group": "binary",
+      "uci_role": "Feature",
+      "uci_type": "Binary",
+      "description": "Consume Vegetables 1 or more times per day 0 = no 1 = yes",
+      "units": null,
+      "allowed_values": [
+        0,
+        1
+      ],
+      "training_observed_unique_count": 2,
+      "training_observed_values": [
+        0,
+        1
+      ],
+      "training_observed_range": [
+        0,
+        1
+      ],
+      "validation_rule": "Accept only source-coded 0 or 1 values; missing values are imputed within the fitted pipeline."
+    },
+    {
+      "name": "HvyAlcoholConsump",
+      "human_readable_label": "Heavy alcohol consumption indicator as defined in the UCI metadata",
+      "feature_type": "binary",
+      "dtype": "int64",
+      "group": "binary",
+      "uci_role": "Feature",
+      "uci_type": "Binary",
+      "description": "Heavy drinkers (adult men having more than 14 drinks per week and adult women having more than 7 drinks per week) 0 = no 1 = yes",
+      "units": null,
+      "allowed_values": [
+        0,
+        1
+      ],
+      "training_observed_unique_count": 2,
+      "training_observed_values": [
+        0,
+        1
+      ],
+      "training_observed_range": [
+        0,
+        1
+      ],
+      "validation_rule": "Accept only source-coded 0 or 1 values; missing values are imputed within the fitted pipeline."
+    },
+    {
+      "name": "AnyHealthcare",
+      "human_readable_label": "Any healthcare coverage indicator",
+      "feature_type": "binary",
+      "dtype": "int64",
+      "group": "binary",
+      "uci_role": "Feature",
+      "uci_type": "Binary",
+      "description": "Have any kind of health care coverage, including health insurance, prepaid plans such as HMO, etc. 0 = no 1 = yes",
+      "units": null,
+      "allowed_values": [
+        0,
+        1
+      ],
+      "training_observed_unique_count": 2,
+      "training_observed_values": [
+        0,
+        1
+      ],
+      "training_observed_range": [
+        0,
+        1
+      ],
+      "validation_rule": "Accept only source-coded 0 or 1 values; missing values are imputed within the fitted pipeline."
+    },
+    {
+      "name": "NoDocbcCost",
+      "human_readable_label": "Could not see a doctor due to cost in the past 12 months",
+      "feature_type": "binary",
+      "dtype": "int64",
+      "group": "binary",
+      "uci_role": "Feature",
+      "uci_type": "Binary",
+      "description": "Was there a time in the past 12 months when you needed to see a doctor but could not because of cost? 0 = no 1 = yes",
+      "units": null,
+      "allowed_values": [
+        0,
+        1
+      ],
+      "training_observed_unique_count": 2,
+      "training_observed_values": [
+        0,
+        1
+      ],
+      "training_observed_range": [
+        0,
+        1
+      ],
+      "validation_rule": "Accept only source-coded 0 or 1 values; missing values are imputed within the fitted pipeline."
+    },
+    {
+      "name": "GenHlth",
+      "human_readable_label": "Self-rated general health category",
+      "feature_type": "ordinal",
+      "dtype": "int64",
+      "group": "ordinal",
+      "uci_role": "Feature",
+      "uci_type": "Integer",
+      "description": "Would you say that in general your health is: scale 1-5 1 = excellent 2 = very good 3 = good 4 = fair 5 = poor",
+      "units": null,
+      "allowed_values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "training_observed_unique_count": 5,
+      "training_observed_values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "training_observed_range": [
+        1,
+        5
+      ],
+      "validation_rule": "Accept the UCI-described ordered codes [1, 5]; category handling is fitted on training data."
+    },
+    {
+      "name": "MentHlth",
+      "human_readable_label": "Days mental health was not good in the past 30 days",
+      "feature_type": "numeric/count",
+      "dtype": "int64",
+      "group": "numeric/count",
+      "uci_role": "Feature",
+      "uci_type": "Integer",
+      "description": "Now thinking about your mental health, which includes stress, depression, and problems with emotions, for how many days during the past 30 days was your mental health not good? scale 1-30 days",
+      "units": null,
+      "allowed_values": null,
+      "training_observed_unique_count": 31,
+      "training_observed_values": null,
+      "training_observed_range": [
+        0,
+        30
+      ],
+      "validation_rule": "Require finite numeric input; do not apply an invented clinical cutoff. Missing values are median-imputed within the fitted pipeline. The recorded training range is descriptive, not an enforced clinical limit."
+    },
+    {
+      "name": "PhysHlth",
+      "human_readable_label": "Days physical health was not good in the past 30 days",
+      "feature_type": "numeric/count",
+      "dtype": "int64",
+      "group": "numeric/count",
+      "uci_role": "Feature",
+      "uci_type": "Integer",
+      "description": "Now thinking about your physical health, which includes physical illness and injury, for how many days during the past 30 days was your physical health not good? scale 1-30 days",
+      "units": null,
+      "allowed_values": null,
+      "training_observed_unique_count": 31,
+      "training_observed_values": null,
+      "training_observed_range": [
+        0,
+        30
+      ],
+      "validation_rule": "Require finite numeric input; do not apply an invented clinical cutoff. Missing values are median-imputed within the fitted pipeline. The recorded training range is descriptive, not an enforced clinical limit."
+    },
+    {
+      "name": "DiffWalk",
+      "human_readable_label": "Serious difficulty walking or climbing stairs indicator",
+      "feature_type": "binary",
+      "dtype": "int64",
+      "group": "binary",
+      "uci_role": "Feature",
+      "uci_type": "Binary",
+      "description": "Do you have serious difficulty walking or climbing stairs? 0 = no 1 = yes",
+      "units": null,
+      "allowed_values": [
+        0,
+        1
+      ],
+      "training_observed_unique_count": 2,
+      "training_observed_values": [
+        0,
+        1
+      ],
+      "training_observed_range": [
+        0,
+        1
+      ],
+      "validation_rule": "Accept only source-coded 0 or 1 values; missing values are imputed within the fitted pipeline."
+    },
+    {
+      "name": "Sex",
+      "human_readable_label": "Recorded sex category",
+      "feature_type": "binary",
+      "dtype": "int64",
+      "group": "binary",
+      "uci_role": "Feature",
+      "uci_type": "Binary",
+      "description": "0 = female 1 = male",
+      "units": null,
+      "allowed_values": [
+        0,
+        1
+      ],
+      "training_observed_unique_count": 2,
+      "training_observed_values": [
+        0,
+        1
+      ],
+      "training_observed_range": [
+        0,
+        1
+      ],
+      "validation_rule": "Accept only source-coded 0 or 1 values; missing values are imputed within the fitted pipeline."
+    },
+    {
+      "name": "Age",
+      "human_readable_label": "Age category code",
+      "feature_type": "ordinal",
+      "dtype": "int64",
+      "group": "ordinal",
+      "uci_role": "Feature",
+      "uci_type": "Integer",
+      "description": "13-level age category (_AGEG5YR see codebook) 1 = 18-24 9 = 60-64 13 = 80 or older",
+      "units": null,
+      "allowed_values": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "training_observed_unique_count": 13,
+      "training_observed_values": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "training_observed_range": [
+        1,
+        13
+      ],
+      "validation_rule": "Accept the UCI-described ordered codes [1, 13]; category handling is fitted on training data."
+    },
+    {
+      "name": "Education",
+      "human_readable_label": "Education category code",
+      "feature_type": "ordinal",
+      "dtype": "int64",
+      "group": "ordinal",
+      "uci_role": "Feature",
+      "uci_type": "Integer",
+      "description": "Education level (EDUCA see codebook) scale 1-6 1 = Never attended school or only kindergarten 2 = Grades 1 through 8 (Elementary) 3 = Grades 9 through 11 (Some high school) 4 = Grade 12 or GED (High school graduate) 5 = College 1 year to 3 years (Some college or technical school) 6 = College 4 years or more (College graduate)",
+      "units": null,
+      "allowed_values": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "training_observed_unique_count": 6,
+      "training_observed_values": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "training_observed_range": [
+        1,
+        6
+      ],
+      "validation_rule": "Accept the UCI-described ordered codes [1, 6]; category handling is fitted on training data."
+    },
+    {
+      "name": "Income",
+      "human_readable_label": "Income category code",
+      "feature_type": "ordinal",
+      "dtype": "int64",
+      "group": "ordinal",
+      "uci_role": "Feature",
+      "uci_type": "Integer",
+      "description": "Income scale (INCOME2 see codebook) scale 1-8 1 = less than $10,000 5 = less than $35,000 8 = $75,000 or more",
+      "units": null,
+      "allowed_values": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "training_observed_unique_count": 8,
+      "training_observed_values": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "training_observed_range": [
+        1,
+        8
+      ],
+      "validation_rule": "Accept the UCI-described ordered codes [1, 8]; category handling is fitted on training data."
+    }
+  ],
+  "input_validation": {
+    "require_exact_feature_names_and_order": true,
+    "forbid_identifier_and_target_in_X": [
+      "ID",
+      "Diabetes_binary"
+    ],
+    "binary_allowed_values": [
+      0,
+      1
+    ],
+    "ordinal_code_ranges": {
+      "GenHlth": [
+        1,
+        5
+      ],
+      "Age": [
+        1,
+        13
+      ],
+      "Education": [
+        1,
+        6
+      ],
+      "Income": [
+        1,
+        8
+      ]
+    },
+    "numeric_features_have_no_added_clinical_thresholds": true,
+    "missing_value_handling": "Training-fitted median or most-frequent imputers in model-specific preprocessing pipelines.",
+    "unknown_category_handling": "OneHotEncoder(handle_unknown='ignore') in the scale-sensitive preprocessing pipeline."
+  },
+  "split": {
+    "random_state": 42,
+    "method": "Two-stage stratified split: 70% train, then split remaining 30% evenly into validation and test.",
+    "row_counts": {
+      "train": 177576,
+      "validation": 38052,
+      "test": 38052
+    },
+    "test_previously_seen_in_full_dataset_eda": true,
+    "limitation": "The held-out test partition is not a pristine blind holdout because earlier EDA examined the full dataset before splitting."
+  },
+  "preprocessing": {
+    "scale_sensitive": "Numeric/count: median imputation + StandardScaler; binary/ordinal: most-frequent imputation + OneHotEncoder(handle_unknown='ignore').",
+    "tree_oriented": "Numeric/count: median imputation without scaling; binary/ordinal: most-frequent imputation with original numeric codes preserved.",
+    "fit_scope": "Training split only",
+    "feature_names_out": {
+      "scale_sensitive": [
+        "numeric__BMI",
+        "numeric__MentHlth",
+        "numeric__PhysHlth",
+        "binary_ordinal__HighBP_0",
+        "binary_ordinal__HighBP_1",
+        "binary_ordinal__HighChol_0",
+        "binary_ordinal__HighChol_1",
+        "binary_ordinal__CholCheck_0",
+        "binary_ordinal__CholCheck_1",
+        "binary_ordinal__Smoker_0",
+        "binary_ordinal__Smoker_1",
+        "binary_ordinal__Stroke_0",
+        "binary_ordinal__Stroke_1",
+        "binary_ordinal__HeartDiseaseorAttack_0",
+        "binary_ordinal__HeartDiseaseorAttack_1",
+        "binary_ordinal__PhysActivity_0",
+        "binary_ordinal__PhysActivity_1",
+        "binary_ordinal__Fruits_0",
+        "binary_ordinal__Fruits_1",
+        "binary_ordinal__Veggies_0",
+        "binary_ordinal__Veggies_1",
+        "binary_ordinal__HvyAlcoholConsump_0",
+        "binary_ordinal__HvyAlcoholConsump_1",
+        "binary_ordinal__AnyHealthcare_0",
+        "binary_ordinal__AnyHealthcare_1",
+        "binary_ordinal__NoDocbcCost_0",
+        "binary_ordinal__NoDocbcCost_1",
+        "binary_ordinal__GenHlth_1",
+        "binary_ordinal__GenHlth_2",
+        "binary_ordinal__GenHlth_3",
+        "binary_ordinal__GenHlth_4",
+        "binary_ordinal__GenHlth_5",
+        "binary_ordinal__DiffWalk_0",
+        "binary_ordinal__DiffWalk_1",
+        "binary_ordinal__Sex_0",
+        "binary_ordinal__Sex_1",
+        "binary_ordinal__Age_1",
+        "binary_ordinal__Age_2",
+        "binary_ordinal__Age_3",
+        "binary_ordinal__Age_4",
+        "binary_ordinal__Age_5",
+        "binary_ordinal__Age_6",
+        "binary_ordinal__Age_7",
+        "binary_ordinal__Age_8",
+        "binary_ordinal__Age_9",
+        "binary_ordinal__Age_10",
+        "binary_ordinal__Age_11",
+        "binary_ordinal__Age_12",
+        "binary_ordinal__Age_13",
+        "binary_ordinal__Education_1",
+        "binary_ordinal__Education_2",
+        "binary_ordinal__Education_3",
+        "binary_ordinal__Education_4",
+        "binary_ordinal__Education_5",
+        "binary_ordinal__Education_6",
+        "binary_ordinal__Income_1",
+        "binary_ordinal__Income_2",
+        "binary_ordinal__Income_3",
+        "binary_ordinal__Income_4",
+        "binary_ordinal__Income_5",
+        "binary_ordinal__Income_6",
+        "binary_ordinal__Income_7",
+        "binary_ordinal__Income_8"
+      ],
+      "tree_oriented": [
+        "numeric__BMI",
+        "numeric__MentHlth",
+        "numeric__PhysHlth",
+        "binary_ordinal__HighBP",
+        "binary_ordinal__HighChol",
+        "binary_ordinal__CholCheck",
+        "binary_ordinal__Smoker",
+        "binary_ordinal__Stroke",
+        "binary_ordinal__HeartDiseaseorAttack",
+        "binary_ordinal__PhysActivity",
+        "binary_ordinal__Fruits",
+        "binary_ordinal__Veggies",
+        "binary_ordinal__HvyAlcoholConsump",
+        "binary_ordinal__AnyHealthcare",
+        "binary_ordinal__NoDocbcCost",
+        "binary_ordinal__GenHlth",
+        "binary_ordinal__DiffWalk",
+        "binary_ordinal__Sex",
+        "binary_ordinal__Age",
+        "binary_ordinal__Education",
+        "binary_ordinal__Income"
+      ]
+    },
+    "save_later_with_estimator": "Place the preprocessor and estimator in one Scikit-learn Pipeline and serialize that complete fitted Pipeline."
+  }
+}

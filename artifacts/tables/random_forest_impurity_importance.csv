@@ -1,0 +1,22 @@
+feature,importance_mean,importance_std,method
+GenHlth,0.2422901444137902,0.0,Random Forest mean decrease in impurity
+HighBP,0.21365165540887462,0.0,Random Forest mean decrease in impurity
+BMI,0.14495232071245656,0.0,Random Forest mean decrease in impurity
+Age,0.10499945073364687,0.0,Random Forest mean decrease in impurity
+HighChol,0.09797529638712284,0.0,Random Forest mean decrease in impurity
+DiffWalk,0.04444176299291057,0.0,Random Forest mean decrease in impurity
+Income,0.03071206018749911,0.0,Random Forest mean decrease in impurity
+PhysHlth,0.0293840327411225,0.0,Random Forest mean decrease in impurity
+HeartDiseaseorAttack,0.02531243494941639,0.0,Random Forest mean decrease in impurity
+Education,0.01131786053461394,0.0,Random Forest mean decrease in impurity
+MentHlth,0.00964757630551451,0.0,Random Forest mean decrease in impurity
+Sex,0.009322992549460122,0.0,Random Forest mean decrease in impurity
+HvyAlcoholConsump,0.006880424086250935,0.0,Random Forest mean decrease in impurity
+PhysActivity,0.00633061374539755,0.0,Random Forest mean decrease in impurity
+CholCheck,0.005867886629880464,0.0,Random Forest mean decrease in impurity
+Smoker,0.005071797312191515,0.0,Random Forest mean decrease in impurity
+Fruits,0.004241472777878648,0.0,Random Forest mean decrease in impurity
+Stroke,0.003092025332471235,0.0,Random Forest mean decrease in impurity
+Veggies,0.002567485674997878,0.0,Random Forest mean decrease in impurity
+NoDocbcCost,0.0011110487492437483,0.0,Random Forest mean decrease in impurity
+AnyHealthcare,0.0008296577752598833,0.0,Random Forest mean decrease in impurity

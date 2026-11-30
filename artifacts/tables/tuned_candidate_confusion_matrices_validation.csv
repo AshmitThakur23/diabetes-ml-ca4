@@ -1,0 +1,9 @@
+candidate,actual_class,predicted_class,count
+Logistic Regression,0,0,32064
+Logistic Regression,0,1,686
+Logistic Regression,1,0,4499
+Logistic Regression,1,1,803
+Gaussian Naive Bayes,0,0,22953
+Gaussian Naive Bayes,0,1,9797
+Gaussian Naive Bayes,1,0,1365
+Gaussian Naive Bayes,1,1,3937
