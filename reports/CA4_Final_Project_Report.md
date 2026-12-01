@@ -347,21 +347,23 @@ After the final notebook rerun, the current TestClient check returned:
 The React/TypeScript/Vite frontend obtains field definitions from `/schema`,
 sends requests to `/predict`, and renders actual backend results. It has
 required-field and value feedback, loading and error states, reset behavior,
-and a persistent academic/non-diagnostic disclaimer. The prior local browser
-integration walkthrough checked valid submission, empty input, offline/retry,
-and responsive layout. No frontend automated test runner is configured.
+and a persistent academic/non-diagnostic disclaimer. An earlier local browser
+walkthrough checked valid submission, empty input, offline/retry, and
+responsive layout. The latest numeric-boundary changes were not repeated
+interactively in a browser; they passed API boundary tests and frontend
+lint/type-check/build. No frontend automated test runner is configured.
 
 ## 16. Test and build results
 
 | Check | Actual result |
 |---|---|
 | Notebook clean-kernel execution | 33/33 code cells; no exceptions |
-| Backend pytest | 18 passed; one Starlette/httpx deprecation warning |
+| Backend pytest | 27 passed; one Starlette/httpx deprecation warning |
 | Python dependency consistency | `pip check`: no broken requirements |
 | Frontend lockfile install | `npm ci`: succeeded; zero vulnerabilities reported |
 | Frontend lint | `npm run lint`: succeeded |
 | Frontend production build | `npm run build`: succeeded |
-| PDF export | Not generated; no suitable PDF generation tool/library was available in the existing environment |
+| PDF/DOCX export | Not generated or inspected; the deliverable is Markdown. Microsoft Word is installed, but no non-interactive Markdown-to-PDF/DOCX conversion workflow was available in this audit |
 
 ## 17. Reproducibility and project architecture
 
@@ -420,10 +422,13 @@ claimed.
    experiment using training-only fitting and validation-only selection.
 3. Re-run the full comparison and evaluation without test leakage, then update
    all exported results and documentation together.
-4. Add automated browser-level frontend/API integration tests if required.
-5. Consider calibration and fairness analyses only with a documented
+4. Repeat the interactive browser/API integration after numeric validation
+   changes; add automated browser-level tests if required.
+5. Export the report to PDF/DOCX if the professor requires a formatted
+   document submission, then inspect the rendered output.
+6. Consider calibration and fairness analyses only with a documented
    research question, appropriate data, and no clinical claims.
-6. Perform deployment only after runtime, privacy, security, and hosting
+7. Perform deployment only after runtime, privacy, security, and hosting
    requirements are approved; record real deployment evidence.
 
 ## Conclusion

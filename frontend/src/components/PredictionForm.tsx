@@ -80,6 +80,36 @@ function validateInputs(
       continue
     }
 
+    if (feature.type === 'numeric/count') {
+      const constraints = feature.numeric_constraints
+      if (constraints?.minimum !== undefined && value < constraints.minimum) {
+        errors[feature.name] = `Enter a value of at least ${constraints.minimum}.`
+        continue
+      }
+      if (
+        constraints?.minimum_exclusive !== undefined &&
+        value <= constraints.minimum_exclusive
+      ) {
+        errors[feature.name] = `Enter a value greater than ${constraints.minimum_exclusive}.`
+        continue
+      }
+      if (constraints?.maximum !== undefined && value > constraints.maximum) {
+        errors[feature.name] = `Enter a value of at most ${constraints.maximum}.`
+        continue
+      }
+      if (
+        constraints?.maximum_exclusive !== undefined &&
+        value >= constraints.maximum_exclusive
+      ) {
+        errors[feature.name] = `Enter a value less than ${constraints.maximum_exclusive}.`
+        continue
+      }
+      if (constraints?.integer_only && !Number.isInteger(value)) {
+        errors[feature.name] = 'Enter a whole-number count of days.'
+        continue
+      }
+    }
+
     payload[feature.name] = value
   }
   return { errors, payload }
@@ -160,8 +190,16 @@ function FeatureField({
           id={fieldId}
           name={feature.name}
           type="number"
-          step="any"
-          inputMode="decimal"
+          min={
+            feature.numeric_constraints?.minimum ??
+            feature.numeric_constraints?.minimum_exclusive
+          }
+          max={
+            feature.numeric_constraints?.maximum ??
+            feature.numeric_constraints?.maximum_exclusive
+          }
+          step={feature.numeric_constraints?.integer_only ? 1 : 'any'}
+          inputMode={feature.numeric_constraints?.integer_only ? 'numeric' : 'decimal'}
           autoComplete="off"
           value={value}
           onChange={(event) => onChange(feature.name, event.target.value)}

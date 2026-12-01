@@ -27,20 +27,21 @@ specific limitation rather than implying full completion.
 | Evidence-based final model selection | Notebook selection section; metadata CV/validation results | Checked training-CV stability, validation AP/precision/recall/F1, threshold trade-off, explainability, and model size/complexity rationale | PASS | Do not revise selection based on current test results |
 | Complete preprocessing/model persistence and reload verification | `models/model_pipeline.joblib`; `models/model_metadata.json`; `models/feature_schema.json`; `models/reload_verification.json` | Loaded pipeline; confirmed preprocessor + Random Forest, 21-feature order agreement, matching reload predictions/probabilities, and no saved probe inputs | PASS | Preserve matching Scikit-learn version and artifacts together |
 | Backend `/health` and `/predict`; saved model is loaded, not retrained | `backend/app.py`; `backend/tests/test_app.py` | Ran current TestClient endpoints; verified startup loading, synthetic HTTP 200 response, and tests asserting no training call | PASS | None |
-| API input validation and privacy safeguards | `backend/app.py`; backend tests | Confirmed required/extra/type/category/finiteness checks, exact DataFrame order, local-only CORS, and no feature-value logging | PASS | Change CORS to one exact origin before any deployment |
-| Functional frontend using actual API/model outputs | `frontend/src/`; `frontend/README.md` | Prior local browser integration exercised `/schema`, valid `/predict`, empty/invalid form, offline/retry, and responsive layout; current API was rechecked after model regeneration | PASS | No automated frontend test runner is configured |
-| End-to-end integration and error handling | Frontend integration checklist; actual TestClient output | Verified schema-to-form and actual API result flow in the local browser; confirmed latest API response, finite probabilities, and error handling | PASS | Add browser automation if the course requires automated UI tests |
+| API input validation and privacy safeguards | `backend/app.py`; `backend/tests/test_app.py`; `models/feature_schema.json` | Confirmed required/extra/type/category/finiteness checks, exact DataFrame order, metadata-grounded positive BMI and whole-day 0–30 constraints, exact local CORS, and no feature-value logging; 27 tests pass | PASS | Change CORS to the exact production frontend origin before any deployment |
+| Functional frontend using actual API/model outputs | `frontend/src/`; `frontend/README.md` | Earlier manual browser walkthrough is documented; after numeric-domain validation was added, current frontend was linted and built but not re-exercised interactively | PARTIAL | Re-run the browser workflow against current `/schema` and `/predict`, including invalid numeric boundaries and API-offline handling |
+| End-to-end integration and error handling | `backend/tests/test_app.py`; `frontend/src/`; `frontend/README.md` | Current model-backed API returned health/schema/synthetic prediction responses and HTTP 422 for invalid numeric inputs; no final browser-level round trip was performed in this audit | PARTIAL | Verify schema rendering, valid submission, displayed response equality, invalid form feedback, and offline behavior in a browser |
 | Deployment information and reproducibility | `docs/DEPLOYMENT.md`; root README; Python/npm lockfiles | Reviewed exact local commands, environment variables, artifact requirements, CORS instructions, and explicit non-deployment status | PASS | Deployment itself was intentionally not performed |
-| README, requirements, and technical report | `README.md`; `requirements.txt`; `requirements-lock.txt`; `reports/CA4_Final_Project_Report.md` | Checked documented setup/run/test steps and report against measured outputs | PASS | Keep generated results synchronized if experiments change |
-| No hard-coded secrets or machine-specific application paths | Backend/frontend/dataset source; `.gitignore`; `.env.example` | Searched application source for credential patterns and absolute Windows paths; none found in application code | PASS | Recheck before any repository publication |
-| Git status and publication | Workspace root | `git status` unavailable because this directory is not a Git repository; no commit/push performed | PARTIAL | Initialize or use the intended repository if tracked-file status is required |
+| README, requirements, and technical report content | `README.md`; `requirements.txt`; `requirements-lock.txt`; `reports/CA4_Final_Project_Report.md` | Checked setup/run/test steps and Markdown report against measured outputs; PDF/DOCX form was not generated or inspected | PARTIAL | If the professor requires PDF/DOCX, export the Markdown report to that format and inspect the rendered document |
+| No committed secrets, raw survey examples, or machine-specific application paths | Backend/frontend/dataset source; `.gitignore`; `.env.example`; model metadata and reload record | Searched application source for credential patterns/absolute paths and verified model metadata/reload evidence contain no raw probe values; raw CSV and local environment are excluded by ignore rules | PASS | Recheck before any repository publication |
+| Git status and publication | Workspace root | `git status --short --branch` confirmed `main` tracks `origin/main` and listed uncommitted audit changes; no commit/push performed | PASS | Do not publish these audit changes without the user's approval |
 
 ## Audit conclusion
 
 The notebook, saved pipeline, API, React client, automated backend suite, and
-documentation are present and have direct verification evidence. The overall
-CA4 result is **not fully complete** because (1) full-dataset EDA preceded the
-split, weakening test-set independence, and (2) no actual feature engineering
-or feature-selection experiment was performed. These two items are the
-substantive corrective actions before claiming a fully leakage-controlled,
-feature-engineering-complete submission.
+documentation are present. The notebook was re-executed from a fresh kernel
+after fixing a schema-generation mismatch; API tests and frontend build checks
+pass. The overall CA4 result is **not fully complete**: full-dataset EDA
+preceded the split, no feature-engineering/selection experiment was run, the
+latest numeric validation was not repeated in a browser, and a required
+PDF/DOCX report format remains unverified. These gaps require the listed
+corrective actions before claiming full completion.

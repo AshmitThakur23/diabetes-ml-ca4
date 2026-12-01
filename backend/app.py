@@ -124,6 +124,31 @@ def _validate_schema(metadata: dict[str, Any], schema: dict[str, Any]) -> tuple[
                 f"Feature {feature['name']} has an unsupported type. "
                 "Complete Prompt 8 to verify the schema."
             )
+        else:
+            constraints = feature.get("numeric_constraints")
+            if not isinstance(constraints, dict):
+                raise RuntimeError(
+                    f"Numeric feature {feature['name']} is missing input constraints. "
+                    "Complete Prompt 8 to verify the schema."
+                )
+            for bound in ("minimum", "maximum", "minimum_exclusive", "maximum_exclusive"):
+                value = constraints.get(bound)
+                if value is not None and (
+                    isinstance(value, bool)
+                    or not isinstance(value, (int, float))
+                    or not math.isfinite(float(value))
+                ):
+                    raise RuntimeError(
+                        f"Numeric feature {feature['name']} has invalid {bound}. "
+                        "Complete Prompt 8 to verify the schema."
+                    )
+            if "integer_only" in constraints and not isinstance(
+                constraints["integer_only"], bool
+            ):
+                raise RuntimeError(
+                    f"Numeric feature {feature['name']} has invalid integer_only metadata. "
+                    "Complete Prompt 8 to verify the schema."
+                )
     return metadata_order, features
 
 
@@ -335,6 +360,7 @@ def get_schema(request: Request) -> dict[str, Any]:
                 "units": feature.get("units"),
                 "allowed_values": feature.get("allowed_values"),
                 "observed_range": feature.get("training_observed_range"),
+                "numeric_constraints": feature.get("numeric_constraints"),
                 "validation_rule": feature["validation_rule"],
             }
             for feature in bundle.schema["features"]
@@ -362,6 +388,38 @@ def predict(request: Request, payload: dict[str, Any] = Body(...)) -> dict[str, 
                             "loc": ["body", name],
                             "msg": f"must be one of {feature['allowed_values']}",
                             "type": "value_error.allowed_values",
+                        }
+                    ],
+                )
+        else:
+            constraints = feature["numeric_constraints"]
+            value = float(values[name])
+            error_message = None
+            if "minimum" in constraints and value < constraints["minimum"]:
+                error_message = f"must be at least {constraints['minimum']}"
+            elif (
+                "minimum_exclusive" in constraints
+                and value <= constraints["minimum_exclusive"]
+            ):
+                error_message = f"must be greater than {constraints['minimum_exclusive']}"
+            elif "maximum" in constraints and value > constraints["maximum"]:
+                error_message = f"must be at most {constraints['maximum']}"
+            elif (
+                "maximum_exclusive" in constraints
+                and value >= constraints["maximum_exclusive"]
+            ):
+                error_message = f"must be less than {constraints['maximum_exclusive']}"
+            elif constraints.get("integer_only") and not value.is_integer():
+                error_message = "must be a whole-number count"
+
+            if error_message:
+                raise HTTPException(
+                    status_code=422,
+                    detail=[
+                        {
+                            "loc": ["body", name],
+                            "msg": error_message,
+                            "type": "value_error.numeric_constraints",
                         }
                     ],
                 )

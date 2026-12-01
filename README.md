@@ -8,7 +8,7 @@
     <img alt="Scikit-learn 1.9.1" src="https://img.shields.io/badge/scikit--learn-1.9.1-F7931E?logo=scikitlearn&logoColor=white">
     <img alt="FastAPI" src="https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white">
     <img alt="React and Vite" src="https://img.shields.io/badge/UI-React%20%2B%20Vite-61DAFB?logo=react&logoColor=black">
-    <img alt="18 backend tests passing" src="https://img.shields.io/badge/backend%20tests-18%20passed-2ea44f">
+    <img alt="27 backend tests passing" src="https://img.shields.io/badge/backend%20tests-27%20passed-2ea44f">
     <img alt="Academic prototype, not deployed" src="https://img.shields.io/badge/deployment-not%20live-lightgrey">
   </p>
 
@@ -16,11 +16,14 @@
 </div>
 
 > [!IMPORTANT]
-> **Two CA4 items remain partial:** EDA was performed on the full dataset
-> before the train/validation/test split, so the final test metrics are not a
-> pristine blind-holdout estimate; and no derived-feature or feature-selection
-> experiment was run. See the [rubric audit](docs/CA4_RUBRIC_TRACEABILITY.md)
-> for evidence and corrective actions. No deployment has been performed.
+> **CA4 gaps remain:** EDA was performed on the full dataset before the
+> train/validation/test split, so the final test metrics are not a pristine
+> blind-holdout estimate; and no derived-feature or feature-selection
+> experiment was run. The latest numeric-validation changes passed API tests
+> and frontend build checks, but were not re-exercised in an interactive
+> browser. The report is Markdown only; no PDF/DOCX export was produced. See
+> the [rubric audit](docs/CA4_RUBRIC_TRACEABILITY.md) for corrective actions.
+> No deployment has been performed.
 
 ## Contents
 
@@ -189,9 +192,11 @@ persist request values. A complete synthetic request/response is in
 
 The React interface gets its form fields from `/schema`, posts to `/predict`,
 and displays the API response, model name, threshold, and persistent
-non-diagnostic disclaimer. Local browser integration previously exercised
+non-diagnostic disclaimer. An earlier manual browser walkthrough exercised
 valid submission, required-field feedback, API-offline/retry, and responsive
-layout. There is no automated frontend test runner configured.
+layout. The latest numeric-boundary changes were verified through backend
+tests and frontend lint/build, but the interactive browser walkthrough was not
+repeated afterward. There is no automated frontend test runner configured.
 
 ## Tests and reproducibility
 
@@ -207,7 +212,7 @@ npm run build
 
 Latest audit results:
 
-- **Backend:** 18 passed; one upstream Starlette/httpx deprecation warning.
+- **Backend:** 27 passed; one upstream Starlette/httpx deprecation warning.
 - **Python environment:** `pip check` reported no broken requirements.
 - **Frontend:** `npm ci`, lint, and production build succeeded; npm reported
   zero vulnerabilities.
@@ -271,5 +276,6 @@ diabetes-ml-ca4/
 
 Retrieval page: [UCI dataset 891](https://archive.ics.uci.edu/dataset/891/cdc+diabetes+health+indicators).
 
-**No live deployment has been performed.** The workspace is not a Git
-repository, so no Git status could be collected; no commit or push was made.
+**No live deployment has been performed.** The Git repository is on `main`
+tracking `origin/main`; this audit has uncommitted changes. No commit or push
+was made during this audit.

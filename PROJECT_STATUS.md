@@ -10,15 +10,15 @@
 - **Interpretation:** survey-label classification only; not a diagnosis,
   medical advice, clinical risk score, or prediction of future disease.
 - **Deployment:** not deployed.
-- **Git:** the workspace directory is not a Git repository, so a Git status
-  could not be collected. No commit or push was attempted.
+- **Git:** on `main` tracking `origin/main`; audit changes are uncommitted.
+  No commit or push was made during this audit.
 
 ## Completed and verified
 
 - [x] Official UCI dataset source, target definition, data-quality checks, and
   dataset citation documented.
-- [x] Notebook is valid and executes from a fresh kernel: **95 cells, 33 code
-  cells, all 33 executed, zero saved cell exceptions**.
+- [x] Notebook was executed from a fresh kernel after the schema-generator
+  fix: **95 cells, 33 code cells, all 33 executed, zero cell exceptions**.
 - [x] EDA figures and interpretations; raw respondent-level row displays were
   removed from the notebook output.
 - [x] Stratified train/validation/test split, training-fitted preprocessing,
@@ -31,15 +31,18 @@
 - [x] Complete 21-feature preprocessing + Random Forest pipeline saved at
   `models/model_pipeline.joblib`; metadata, feature schema, and reload
   verification match.
-- [x] FastAPI `/health`, `/schema`, and `/predict` exercised against the current
-  saved model. A synthetic request returned HTTP 200 and finite probabilities
-  summing to 1.
-- [x] Backend tests: **18 passed**, one upstream Starlette/httpx deprecation
+- [x] FastAPI `/health`, `/schema`, and `/predict` exercised against the
+  regenerated saved model. A schema-valid synthetic request returned HTTP
+  200, finite probabilities summing to 1, and invalid numeric cases returned
+  HTTP 422.
+- [x] Backend tests: **27 passed**, one upstream Starlette/httpx deprecation
   warning.
 - [x] Frontend dependencies installed reproducibly using `npm ci`; lint and
   production build passed. npm reported zero vulnerabilities.
-- [x] Manual local frontend/API integration and error-state checks were
-  previously exercised; this project has no automated frontend test script.
+- [ ] Earlier manual local frontend/API integration was exercised, but the
+  final browser workflow was not repeated after adding numeric-domain
+  validation. The latest changes passed frontend lint/type-check/build and API
+  tests; there is no automated browser test runner.
 - [x] Final report, rubric traceability, deployment guide, root README, and
   pinned Python dependency manifests added or updated.
 - [x] No live deployment, commit, or push performed.
@@ -65,13 +68,13 @@ selection; the earlier EDA still weakens the independence of the final score.
   selection experiment was performed. Add a training-only, validation-
   evaluated experiment if the instructor expects an actual method rather than
   an explained decision to retain source features.
-- [ ] **Optional PDF:** no PDF was generated because no suitable PDF generation
-  tool/library was available in the existing environment. The Markdown report
-  is complete.
+- [ ] **Browser integration:** open the frontend and verify a valid
+  submission, a day-count boundary, rejected BMI/day-count values, and
+  API-offline handling against the current backend.
+- [ ] **Report format:** the technical report is Markdown. If the assessment
+  requires a PDF/DOCX submission, export and inspect that required format.
 - [ ] **Optional deployment:** deployment instructions are documented, but
   no resources were provisioned and no public URL exists.
-- [ ] **Git audit:** initialize/use a Git repository if a formal tracked-file
-  status is required; the current directory is not a repository.
 
 ## Run and verify
 

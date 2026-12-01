@@ -1,5 +1,5 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "dataset": {
     "name": "CDC Diabetes Health Indicators",
     "uci_dataset_id": 891,
@@ -171,7 +171,10 @@
         12,
         98
       ],
-      "validation_rule": "Require finite numeric input; do not apply an invented clinical cutoff. Missing values are median-imputed within the fitted pipeline. The recorded training range is descriptive, not an enforced clinical limit."
+      "numeric_constraints": {
+        "minimum_exclusive": 0
+      },
+      "validation_rule": "Require a finite, positive numeric BMI value; no upper clinical cutoff is enforced. Missing values are median-imputed within the fitted pipeline. The recorded training range is descriptive, not an enforced clinical limit."
     },
     {
       "name": "Smoker",
@@ -446,7 +449,12 @@
         0,
         30
       ],
-      "validation_rule": "Require finite numeric input; do not apply an invented clinical cutoff. Missing values are median-imputed within the fitted pipeline. The recorded training range is descriptive, not an enforced clinical limit."
+      "numeric_constraints": {
+        "minimum": 0,
+        "maximum": 30,
+        "integer_only": true
+      },
+      "validation_rule": "Require a whole-number count of days from 0 through 30, supported by the UCI question's 30-day recall period. Missing values are median-imputed within the fitted pipeline."
     },
     {
       "name": "PhysHlth",
@@ -465,7 +473,12 @@
         0,
         30
       ],
-      "validation_rule": "Require finite numeric input; do not apply an invented clinical cutoff. Missing values are median-imputed within the fitted pipeline. The recorded training range is descriptive, not an enforced clinical limit."
+      "numeric_constraints": {
+        "minimum": 0,
+        "maximum": 30,
+        "integer_only": true
+      },
+      "validation_rule": "Require a whole-number count of days from 0 through 30, supported by the UCI question's 30-day recall period. Missing values are median-imputed within the fitted pipeline."
     },
     {
       "name": "DiffWalk",

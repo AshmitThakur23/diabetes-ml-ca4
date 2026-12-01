@@ -141,6 +141,40 @@ def test_numeric_overflow_is_rejected(client: TestClient) -> None:
 
 @pytest.mark.parametrize(
     ("field", "value"),
+    [
+        ("MentHlth", -1),
+        ("MentHlth", 31),
+        ("MentHlth", 1.5),
+        ("PhysHlth", -1),
+        ("PhysHlth", 31),
+        ("PhysHlth", 1.5),
+        ("BMI", 0),
+        ("BMI", -1),
+    ],
+)
+def test_values_outside_documented_numeric_domain_are_rejected(
+    client: TestClient,
+    field: str,
+    value: int | float,
+) -> None:
+    payload = synthetic_payload()
+    payload[field] = value
+    response = client.post("/predict", json=payload)
+    assert response.status_code == 422
+    assert field in str(response.json()["detail"])
+
+
+def test_documented_numeric_boundaries_are_accepted(client: TestClient) -> None:
+    payload = synthetic_payload()
+    payload["MentHlth"] = 0
+    payload["PhysHlth"] = 30
+    payload["BMI"] = 0.1
+    response = client.post("/predict", json=payload)
+    assert response.status_code == 200
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
     [("HighBP", True), ("BMI", "27")],
 )
 def test_wrong_feature_types_are_rejected(

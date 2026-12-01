@@ -8,7 +8,16 @@ export interface FeatureDefinition {
   units: string | null
   allowed_values: number[] | null
   observed_range: number[] | null
+  numeric_constraints: NumericConstraints | null
   validation_rule: string
+}
+
+export interface NumericConstraints {
+  minimum?: number
+  maximum?: number
+  minimum_exclusive?: number
+  maximum_exclusive?: number
+  integer_only?: boolean
 }
 
 export interface FeatureSchema {
