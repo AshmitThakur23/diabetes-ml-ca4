@@ -347,11 +347,16 @@ After the final notebook rerun, the current TestClient check returned:
 The React/TypeScript/Vite frontend obtains field definitions from `/schema`,
 sends requests to `/predict`, and renders actual backend results. It has
 required-field and value feedback, loading and error states, reset behavior,
-and a persistent academic/non-diagnostic disclaimer. An earlier local browser
-walkthrough checked valid submission, empty input, offline/retry, and
-responsive layout. The latest numeric-boundary changes were not repeated
-interactively in a browser; they passed API boundary tests and frontend
-lint/type-check/build. No frontend automated test runner is configured.
+and a persistent academic/non-diagnostic disclaimer. In the latest browser
+smoke test at `http://localhost:5173`, it fetched all 21 feature definitions,
+submitted the labelled synthetic example, and displayed class 0 with class-0
+probability `0.8317276737122974` and class-1 probability
+`0.16827232628770264`. A direct API request for the same synthetic values
+returned class 0 and probabilities `0.8317276737122973` and
+`0.16827232628770264`; the difference is floating-point rounding only. The UI
+also displayed a field-level error when `MentHlth=31`. API-offline behavior
+was not retested after these latest changes. No frontend automated test runner
+is configured.
 
 ## 16. Test and build results
 
@@ -363,6 +368,8 @@ lint/type-check/build. No frontend automated test runner is configured.
 | Frontend lockfile install | `npm ci`: succeeded; zero vulnerabilities reported |
 | Frontend lint | `npm run lint`: succeeded |
 | Frontend production build | `npm run build`: succeeded |
+| Browser-to-API smoke test | Synthetic UI submission matched direct API output within floating-point rounding; `MentHlth=31` rejected in the UI |
+| Browser API-offline handling | Not retested after the final numeric-validation changes |
 | PDF/DOCX export | Not generated or inspected; the deliverable is Markdown. Microsoft Word is installed, but no non-interactive Markdown-to-PDF/DOCX conversion workflow was available in this audit |
 
 ## 17. Reproducibility and project architecture

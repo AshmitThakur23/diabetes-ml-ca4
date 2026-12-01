@@ -194,9 +194,12 @@ The React interface gets its form fields from `/schema`, posts to `/predict`,
 and displays the API response, model name, threshold, and persistent
 non-diagnostic disclaimer. An earlier manual browser walkthrough exercised
 valid submission, required-field feedback, API-offline/retry, and responsive
-layout. The latest numeric-boundary changes were verified through backend
-tests and frontend lint/build, but the interactive browser walkthrough was not
-repeated afterward. There is no automated frontend test runner configured.
+layout. The latest browser smoke test loaded the schema, submitted the
+synthetic example through the UI, matched its class/probabilities to a direct
+API request (within floating-point rounding), and showed client-side feedback
+for `MentHlth=31`. API-offline behavior was not retested after the latest
+numeric-boundary changes. There is no automated frontend test runner
+configured.
 
 ## Tests and reproducibility
 

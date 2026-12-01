@@ -39,10 +39,12 @@
   warning.
 - [x] Frontend dependencies installed reproducibly using `npm ci`; lint and
   production build passed. npm reported zero vulnerabilities.
-- [ ] Earlier manual local frontend/API integration was exercised, but the
-  final browser workflow was not repeated after adding numeric-domain
-  validation. The latest changes passed frontend lint/type-check/build and API
-  tests; there is no automated browser test runner.
+- [x] Latest browser smoke test loaded the 21-field schema, submitted the UI's
+  clearly labelled synthetic example, and matched its class and probability
+  output to a direct API request within floating-point rounding. The UI showed
+  a field error for `MentHlth=31`.
+- [ ] API-offline/retry behavior was not rechecked after the latest
+  numeric-domain changes; there is no automated browser test runner.
 - [x] Final report, rubric traceability, deployment guide, root README, and
   pinned Python dependency manifests added or updated.
 - [x] No live deployment, commit, or push performed.
@@ -70,7 +72,9 @@ selection; the earlier EDA still weakens the independence of the final score.
   an explained decision to retain source features.
 - [ ] **Browser integration:** open the frontend and verify a valid
   submission, a day-count boundary, rejected BMI/day-count values, and
-  API-offline handling against the current backend.
+  API-offline handling against the current backend. Valid synthetic submission
+  and client rejection of `MentHlth=31` have now been verified; finish the
+  remaining cases if full browser-level coverage is required.
 - [ ] **Report format:** the technical report is Markdown. If the assessment
   requires a PDF/DOCX submission, export and inspect that required format.
 - [ ] **Optional deployment:** deployment instructions are documented, but

@@ -28,8 +28,8 @@ specific limitation rather than implying full completion.
 | Complete preprocessing/model persistence and reload verification | `models/model_pipeline.joblib`; `models/model_metadata.json`; `models/feature_schema.json`; `models/reload_verification.json` | Loaded pipeline; confirmed preprocessor + Random Forest, 21-feature order agreement, matching reload predictions/probabilities, and no saved probe inputs | PASS | Preserve matching Scikit-learn version and artifacts together |
 | Backend `/health` and `/predict`; saved model is loaded, not retrained | `backend/app.py`; `backend/tests/test_app.py` | Ran current TestClient endpoints; verified startup loading, synthetic HTTP 200 response, and tests asserting no training call | PASS | None |
 | API input validation and privacy safeguards | `backend/app.py`; `backend/tests/test_app.py`; `models/feature_schema.json` | Confirmed required/extra/type/category/finiteness checks, exact DataFrame order, metadata-grounded positive BMI and whole-day 0–30 constraints, exact local CORS, and no feature-value logging; 27 tests pass | PASS | Change CORS to the exact production frontend origin before any deployment |
-| Functional frontend using actual API/model outputs | `frontend/src/`; `frontend/README.md` | Earlier manual browser walkthrough is documented; after numeric-domain validation was added, current frontend was linted and built but not re-exercised interactively | PARTIAL | Re-run the browser workflow against current `/schema` and `/predict`, including invalid numeric boundaries and API-offline handling |
-| End-to-end integration and error handling | `backend/tests/test_app.py`; `frontend/src/`; `frontend/README.md` | Current model-backed API returned health/schema/synthetic prediction responses and HTTP 422 for invalid numeric inputs; no final browser-level round trip was performed in this audit | PARTIAL | Verify schema rendering, valid submission, displayed response equality, invalid form feedback, and offline behavior in a browser |
+| Functional frontend using actual API/model outputs | `frontend/src/`; `frontend/README.md` | Browser at `http://localhost:5173` fetched the live 21-field schema and submitted the labelled synthetic example; displayed class/probabilities matched a direct API request within floating-point rounding; `MentHlth=31` showed client-side validation | PASS | Recheck API-offline/retry behavior after changes; no automated frontend test runner is configured |
+| End-to-end integration and error handling | `backend/tests/test_app.py`; `frontend/src/`; `frontend/README.md` | Current model-backed browser/API round trip succeeded for a synthetic input, class and probability values matched, and client/server numeric validation was checked; offline mode was not rechecked after the final changes | PARTIAL | Verify API-offline/retry in the browser and, if required, add automated browser-level tests |
 | Deployment information and reproducibility | `docs/DEPLOYMENT.md`; root README; Python/npm lockfiles | Reviewed exact local commands, environment variables, artifact requirements, CORS instructions, and explicit non-deployment status | PASS | Deployment itself was intentionally not performed |
 | README, requirements, and technical report content | `README.md`; `requirements.txt`; `requirements-lock.txt`; `reports/CA4_Final_Project_Report.md` | Checked setup/run/test steps and Markdown report against measured outputs; PDF/DOCX form was not generated or inspected | PARTIAL | If the professor requires PDF/DOCX, export the Markdown report to that format and inspect the rendered document |
 | No committed secrets, raw survey examples, or machine-specific application paths | Backend/frontend/dataset source; `.gitignore`; `.env.example`; model metadata and reload record | Searched application source for credential patterns/absolute paths and verified model metadata/reload evidence contain no raw probe values; raw CSV and local environment are excluded by ignore rules | PASS | Recheck before any repository publication |
@@ -39,9 +39,10 @@ specific limitation rather than implying full completion.
 
 The notebook, saved pipeline, API, React client, automated backend suite, and
 documentation are present. The notebook was re-executed from a fresh kernel
-after fixing a schema-generation mismatch; API tests and frontend build checks
-pass. The overall CA4 result is **not fully complete**: full-dataset EDA
-preceded the split, no feature-engineering/selection experiment was run, the
-latest numeric validation was not repeated in a browser, and a required
-PDF/DOCX report format remains unverified. These gaps require the listed
-corrective actions before claiming full completion.
+after fixing a schema-generation mismatch; API tests, frontend build checks,
+and a current browser-to-API synthetic prediction check pass. The overall CA4
+result is **not fully complete**: full-dataset EDA preceded the split, no
+feature-engineering/selection experiment was run, API-offline browser handling
+was not rechecked after the final changes, and PDF/DOCX report format remains
+unverified. These gaps require the listed corrective actions before claiming
+full completion.
