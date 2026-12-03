@@ -1,5 +1,5 @@
 model,family,configuration,fit_seconds,fit_warning_count,fit_rows,validation_rows_scored
-Random Forest,bagging,"RandomForestClassifier(n_estimators=100, max_depth=14, min_samples_leaf=50, class_weight='balanced_subsample')",8.548114500008523,0,177576,38052
-AdaBoost,boosting,"AdaBoostClassifier(60 depth-1 trees, learning_rate=0.5)",4.27631429999019,0,177576,38052
-Gradient Boosting,boosting,"GradientBoostingClassifier(60 depth-2 trees, learning_rate=0.05, subsample=0.8)",5.154470499997842,0,177576,38052
-Stacking Classifier,stacking,"StackingClassifier(3 base pipelines, 3-fold internal StratifiedKFold, LogisticRegression final estimator)",3.6171283000003314,0,177576,38052
+Random Forest,bagging,"RandomForestClassifier(n_estimators=100, max_depth=14, min_samples_leaf=50, class_weight='balanced_subsample')",7.782396800000242,0,177576,38052
+AdaBoost,boosting,"AdaBoostClassifier(60 depth-1 trees, learning_rate=0.5)",6.34631730000001,0,177576,38052
+Gradient Boosting,boosting,"GradientBoostingClassifier(60 depth-2 trees, learning_rate=0.05, subsample=0.8)",7.572622199999387,0,177576,38052
+Stacking Classifier,stacking,"StackingClassifier(3 base pipelines, 3-fold internal StratifiedKFold, LogisticRegression final estimator)",5.488534099999924,0,177576,38052

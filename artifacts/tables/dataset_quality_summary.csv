@@ -1,13 +1,14 @@
 check,value
-raw rows before checks,253680
-rows after checks (no cleaning performed),253680
-rows removed,0
+source rows recorded in UCI metadata,253680
+training rows before checks,177576
+training rows after checks (no cleaning performed),177576
+training rows removed,0
 raw columns including ID and target,23
 model features (ID excluded),21
 total missing cells,0
 duplicate raw rows including IDs,0
-duplicate feature+target rows excluding IDs,24206
-unique ID values,253680
+duplicate feature+target rows excluding IDs,14391
+unique ID values,177576
 duplicate ID rows,0
 ID missing cells,0
 invalid binary feature columns,0

@@ -1,4 +1,4 @@
-split,rows,percent_of_dataset,class_0_count,class_0_percent_within_split,class_1_count,class_1_percent_within_split,random_state
-train,177576,70.0,152834,86.06681083029238,24742,13.93318916970762,42
-validation,38052,15.0,32750,86.06643540418375,5302,13.93356459581625,42
-test,38052,15.0,32750,86.06643540418375,5302,13.93356459581625,42
+split,rows,percent_of_source_rows,random_state,class_0_count,class_0_percent_within_split,class_1_count,class_1_percent_within_split,class_distribution_status
+train,177576,70.0,42,152834,86.06681083029238,24742,13.93318916970762,training/validation partition
+validation,38052,15.0,42,32750,86.06643540418375,5302,13.93356459581625,training/validation partition
+test,38052,15.0,42,,,,,withheld until final locked evaluation

@@ -1,26 +1,26 @@
 model,fold,training_fold_held_out_average_precision,fold_fit_seconds,evaluation_scope
-Prior Dummy,1,0.13934564703232347,0.13237524032592773,held-out fold drawn only from X_train/y_train
-Prior Dummy,2,0.1393214134872589,0.13753843307495117,held-out fold drawn only from X_train/y_train
-Prior Dummy,3,0.1393214134872589,0.13267898559570312,held-out fold drawn only from X_train/y_train
-Prior Dummy,4,0.1393214134872589,0.12668466567993164,held-out fold drawn only from X_train/y_train
-Prior Dummy,5,0.13934957060397016,0.09217476844787598,held-out fold drawn only from X_train/y_train
-Logistic Regression,1,0.43151660214880533,1.3643100261688232,held-out fold drawn only from X_train/y_train
-Logistic Regression,2,0.41320845633232745,1.4699249267578125,held-out fold drawn only from X_train/y_train
-Logistic Regression,3,0.4150069396332112,1.209197759628296,held-out fold drawn only from X_train/y_train
-Logistic Regression,4,0.4087662149298042,1.201505422592163,held-out fold drawn only from X_train/y_train
-Logistic Regression,5,0.4086131082531821,0.9033854007720947,held-out fold drawn only from X_train/y_train
-Decision Tree,1,0.3941738213578832,0.4392576217651367,held-out fold drawn only from X_train/y_train
-Decision Tree,2,0.37763324543027504,0.4367654323577881,held-out fold drawn only from X_train/y_train
-Decision Tree,3,0.3850823807137999,0.49492955207824707,held-out fold drawn only from X_train/y_train
-Decision Tree,4,0.37819700237288656,0.4910876750946045,held-out fold drawn only from X_train/y_train
-Decision Tree,5,0.3772038338125705,0.4646289348602295,held-out fold drawn only from X_train/y_train
-Gaussian Naive Bayes,1,0.33636103854326793,0.4678678512573242,held-out fold drawn only from X_train/y_train
-Gaussian Naive Bayes,2,0.3345917992832865,0.4827687740325928,held-out fold drawn only from X_train/y_train
-Gaussian Naive Bayes,3,0.3320977737987192,0.47280454635620117,held-out fold drawn only from X_train/y_train
-Gaussian Naive Bayes,4,0.3315347184447534,0.4487459659576416,held-out fold drawn only from X_train/y_train
-Gaussian Naive Bayes,5,0.33363801065296794,0.33660125732421875,held-out fold drawn only from X_train/y_train
-Linear SVC,1,0.4278851802440401,1.398197889328003,held-out fold drawn only from X_train/y_train
-Linear SVC,2,0.4104879382171803,1.4752795696258545,held-out fold drawn only from X_train/y_train
-Linear SVC,3,0.41341982641150854,1.1185235977172852,held-out fold drawn only from X_train/y_train
-Linear SVC,4,0.407929758444915,1.1747233867645264,held-out fold drawn only from X_train/y_train
-Linear SVC,5,0.40808053825152035,1.1972930431365967,held-out fold drawn only from X_train/y_train
+Prior Dummy,1,0.13934564703232347,0.16752862930297852,held-out fold drawn only from X_train/y_train
+Prior Dummy,2,0.1393214134872589,0.1606307029724121,held-out fold drawn only from X_train/y_train
+Prior Dummy,3,0.1393214134872589,0.1914677619934082,held-out fold drawn only from X_train/y_train
+Prior Dummy,4,0.1393214134872589,0.1841588020324707,held-out fold drawn only from X_train/y_train
+Prior Dummy,5,0.13934957060397016,0.1108548641204834,held-out fold drawn only from X_train/y_train
+Logistic Regression,1,0.43151660214880533,2.209130048751831,held-out fold drawn only from X_train/y_train
+Logistic Regression,2,0.41320845633232745,2.4044506549835205,held-out fold drawn only from X_train/y_train
+Logistic Regression,3,0.4150069396332112,1.939962387084961,held-out fold drawn only from X_train/y_train
+Logistic Regression,4,0.4087662149298042,1.8725345134735107,held-out fold drawn only from X_train/y_train
+Logistic Regression,5,0.4086131082531821,1.2061736583709717,held-out fold drawn only from X_train/y_train
+Decision Tree,1,0.3941738213578832,0.570542573928833,held-out fold drawn only from X_train/y_train
+Decision Tree,2,0.37763324543027504,0.5669257640838623,held-out fold drawn only from X_train/y_train
+Decision Tree,3,0.3850823807137999,0.5820050239562988,held-out fold drawn only from X_train/y_train
+Decision Tree,4,0.37819700237288656,0.5665929317474365,held-out fold drawn only from X_train/y_train
+Decision Tree,5,0.3772038338125705,0.5315148830413818,held-out fold drawn only from X_train/y_train
+Gaussian Naive Bayes,1,0.33636103854326793,0.46425747871398926,held-out fold drawn only from X_train/y_train
+Gaussian Naive Bayes,2,0.3345917992832865,0.4883871078491211,held-out fold drawn only from X_train/y_train
+Gaussian Naive Bayes,3,0.3320977737987192,0.4834558963775635,held-out fold drawn only from X_train/y_train
+Gaussian Naive Bayes,4,0.3315347184447534,0.49335598945617676,held-out fold drawn only from X_train/y_train
+Gaussian Naive Bayes,5,0.33363801065296794,0.3761937618255615,held-out fold drawn only from X_train/y_train
+Linear SVC,1,0.4278851802440401,1.284048080444336,held-out fold drawn only from X_train/y_train
+Linear SVC,2,0.4104879382171803,1.2222342491149902,held-out fold drawn only from X_train/y_train
+Linear SVC,3,0.41341982641150854,1.0804824829101562,held-out fold drawn only from X_train/y_train
+Linear SVC,4,0.407929758444915,1.1321260929107666,held-out fold drawn only from X_train/y_train
+Linear SVC,5,0.40808053825152035,1.2350835800170898,held-out fold drawn only from X_train/y_train

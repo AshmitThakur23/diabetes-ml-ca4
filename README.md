@@ -1,127 +1,155 @@
 <div align="center">
   <img src="docs/assets/readme-banner.svg" alt="Survey Signals — Diabetes ML CA4" width="100%">
 
-  <p><strong>A reproducible machine-learning study with a real model pipeline, FastAPI service, and React interface.</strong></p>
+  <p><strong>A reproducible machine-learning project, from survey data to a real model-backed web app.</strong></p>
 
   <p>
+    <a href="https://archive.ics.uci.edu/dataset/891/cdc%2Bdiabetes%2Bhealth%2Bindicators"><img alt="UCI dataset 891" src="https://img.shields.io/badge/data-UCI%20dataset%20891-3468A8"></a>
     <img alt="Python 3.13.7" src="https://img.shields.io/badge/Python-3.13.7-3776AB?logo=python&logoColor=white">
-    <img alt="Scikit-learn 1.9.1" src="https://img.shields.io/badge/scikit--learn-1.9.1-F7931E?logo=scikitlearn&logoColor=white">
+    <img alt="scikit-learn 1.9.1" src="https://img.shields.io/badge/scikit--learn-1.9.1-F7931E?logo=scikitlearn&logoColor=white">
     <img alt="FastAPI" src="https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white">
     <img alt="React and Vite" src="https://img.shields.io/badge/UI-React%20%2B%20Vite-61DAFB?logo=react&logoColor=black">
-    <img alt="27 backend tests passing" src="https://img.shields.io/badge/backend%20tests-27%20passed-2ea44f">
-    <img alt="Academic prototype, not deployed" src="https://img.shields.io/badge/deployment-not%20live-lightgrey">
+    <img alt="Academic prototype, not deployed" src="https://img.shields.io/badge/status-academic%20prototype-596579">
   </p>
 
-  <p><em>Academic demonstration only — not a diagnosis, medical advice, clinical risk score, or prediction of future disease.</em></p>
+  <p><em>Educational survey-data classification only — not a diagnosis, medical advice, clinical risk score, or prediction of future disease.</em></p>
+
+  <p>
+    <a href="#quick-start">Get started</a> ·
+    <a href="#results">Explore results</a> ·
+    <a href="docs/CA4_RUBRIC_TRACEABILITY.md">Rubric audit</a> ·
+    <a href="reports/CA4_Final_Project_Report.md">Technical report</a> ·
+    <a href="docs/DEPLOYMENT.md">Deployment guide</a>
+  </p>
 </div>
 
-> [!IMPORTANT]
-> **CA4 gaps remain:** EDA was performed on the full dataset before the
-> train/validation/test split, so the final test metrics are not a pristine
-> blind-holdout estimate; and no derived-feature or feature-selection
-> experiment was run. The latest numeric-validation changes passed API tests
-> and frontend build checks, but were not re-exercised in an interactive
-> browser. The report is Markdown only; no PDF/DOCX export was produced. See
-> the [rubric audit](docs/CA4_RUBRIC_TRACEABILITY.md) for corrective actions.
-> No deployment has been performed.
+---
 
-## Contents
+## At a glance
 
-- [Project at a glance](#project-at-a-glance)
-- [Measured results](#measured-results)
-- [Visual exploration](#visual-exploration)
-- [Workflow and architecture](#workflow-and-architecture)
-- [Quick start](#quick-start)
-- [API and frontend](#api-and-frontend)
-- [Tests and reproducibility](#tests-and-reproducibility)
-- [Project structure](#project-structure)
-- [Limitations and responsible use](#limitations-and-responsible-use)
-- [Documentation and citation](#documentation-and-citation)
-
-## Project at a glance
+**Survey Signals** is an end-to-end CA4 project built around the UCI CDC
+Diabetes Health Indicators dataset. The executed notebook records the
+experiment; a saved Scikit-learn pipeline powers a FastAPI service; and a
+React + Vite interface sends inputs to that API and displays its real
+response.
 
 | | |
 |---|---|
-| **Dataset** | [UCI CDC Diabetes Health Indicators, dataset 891](https://archive.ics.uci.edu/dataset/891/cdc+diabetes+health+indicators) |
+| **Dataset** | UCI CDC Diabetes Health Indicators, dataset 891 |
 | **Target** | `Diabetes_binary`: `0` = no diabetes; `1` = prediabetes or diabetes |
-| **Data** | 253,680 rows, 21 model features, one target, and a separate excluded ID |
-| **Selected model** | Scikit-learn preprocessing `Pipeline` + Random Forest |
-| **Serving** | FastAPI loads the persisted model once; React requests predictions from the API |
-| **Notebook** | 95 cells; clean-kernel run completed all 33 code cells without saved exceptions |
-| **Current state** | Local prototype verified; not clinically validated and not deployed |
+| **Source size** | 253,680 rows; 21 model features; a separate ID excluded from modeling |
+| **Research split** | Stratified 70% train / 15% validation / 15% test, seed `42` |
+| **EDA and selector fitting** | Training partition only |
+| **Selected pipeline** | Training-fitted preprocessing + Random Forest |
+| **Application** | FastAPI inference API + schema-driven React form |
+| **Deployment** | Not deployed; Render is documented as an option, not a live service |
 
-This repository is the end-to-end CA4 project: the executed notebook is the
-experiment record, CSV/PNG artifacts preserve its evidence, and the backend
-and frontend demonstrate inference using the saved pipeline. The UI collects
-the 21 schema-defined features and does not invent or calculate predictions
-in the browser.
+> [!IMPORTANT]
+> The target is a **historical survey label**, not a clinical diagnosis. Class
+> 1 combines prediabetes and diabetes. Results may not generalize to other
+> populations or clinical settings, including Indian patients. Do not enter
+> real personal health information into the demonstration.
 
-## Measured results
+## Results
 
-Final locked Random Forest test results, using the threshold selected on
-validation (`0.61`):
+The final model and probability threshold (`0.61`) were chosen using
+training/CV and validation evidence. The test partition was held out from
+data-value EDA and model-selection decisions, then evaluated once after the
+model and threshold were locked. It is an **internal U.S. survey holdout**,
+not an external or clinical validation set.
+
+### Locked test-set performance
 
 | Metric | Result |
 |---|---:|
-| Accuracy | 0.7986 |
-| Balanced accuracy | 0.7255 |
-| Precision | 0.3685 |
-| Recall | 0.6241 |
-| F1 | 0.4634 |
-| ROC-AUC | 0.8267 |
-| Average precision | 0.4244 |
+| Accuracy | 0.798618 |
+| Balanced accuracy | 0.725487 |
+| Precision | 0.368527 |
+| Recall | 0.624104 |
+| F1 | 0.463413 |
+| ROC-AUC | 0.826664 |
+| Average precision | 0.424414 |
 | Confusion counts (TN / FP / FN / TP) | 27,080 / 5,670 / 1,993 / 3,309 |
 
-Training-only five-fold CV average precision was **0.4291 ± 0.0087** (mean ±
-sample standard deviation). The 0.61 threshold maximized validation F1 on a
-0.05–0.95 grid; it is not clinically validated. Because full-data EDA occurred
-before the split, treat test results as descriptive project results—not as an
-unbiased estimate of external or real-world performance.
+Training-only five-fold cross-validation gave average precision
+**0.429057 ± 0.008691** (mean ± sample standard deviation). The threshold was
+chosen to maximize validation F1 on a 0.05–0.95 grid; it is not clinically
+validated.
 
-## Visual exploration
+### Feature-selection check
 
-These are actual plots generated by the notebook. All interpretation is
-descriptive: association and importance do not establish causation.
+An embedded `SelectFromModel` experiment fit the selector on training rows and
+compared the candidates on validation rows only. Metrics below use the
+reference threshold of 0.5.
+
+| Feature policy | Transformed inputs | Validation AP | ROC-AUC | F1 |
+|---|---:|---:|---:|---:|
+| All inputs | 21 | 0.422227 | 0.824370 | 0.441113 |
+| `SelectFromModel` top 12 | 12 | 0.418322 | 0.822316 | 0.439903 |
+
+The selected-input alternative did not improve these validation results, so
+the final pipeline retains all transformed inputs. See the [full comparison](artifacts/tables/feature_selection_validation_comparison.csv)
+and [selected-feature list](artifacts/tables/feature_selection_selected_features.csv).
+
+## Visual tour
+
+These are generated by the notebook. Interpretations are descriptive:
+associations and feature importance do not establish causation.
 
 <div align="center">
-  <img src="artifacts/figures/01_target_distribution.png" alt="Target class distribution in the UCI dataset" width="48%">
-  <img src="artifacts/figures/all_models_validation_comparison.png" alt="Validation comparison of baseline, standalone models, and ensembles" width="48%">
+  <img src="artifacts/figures/01_target_distribution.png" alt="Training partition target distribution" width="48%">
+  <img src="artifacts/figures/all_models_validation_comparison.png" alt="Validation comparison across standalone models and ensembles" width="48%">
 </div>
-
 <div align="center">
-  <img src="artifacts/figures/random_forest_feature_importance.png" alt="Random Forest feature importance results" width="48%">
-  <img src="artifacts/figures/final_test_confusion_matrix.png" alt="Final locked-model test confusion matrix" width="48%">
+  <img src="artifacts/figures/feature_selection_validation_comparison.png" alt="Validation comparison of all features versus top 12 selected features" width="48%">
+  <img src="artifacts/figures/random_forest_feature_importance.png" alt="Random Forest impurity and validation permutation importance" width="48%">
+</div>
+<div align="center">
+  <img src="artifacts/figures/final_test_confusion_matrix.png" alt="Confusion matrix for the final locked model on the test partition" width="48%">
 </div>
 
-## Workflow and architecture
+## How it works
 
 ```mermaid
 flowchart LR
-    U[UCI dataset 891] --> Q[Schema and quality checks]
-    Q --> E[EDA and written interpretation]
-    E --> S[Fixed stratified split]
+    D[UCI dataset] --> Q[Schema and source checks]
+    Q --> S[Stratified train / validation / test split]
+    S --> E[Training-only quality review and EDA]
     S --> P[Training-fitted preprocessing]
-    P --> M[Baseline, 4 standalone models, 4 ensembles]
+    P --> M[Baseline, standalone models, ensembles]
     M --> C[Training-only CV and randomized search]
-    C --> V[Validation comparison, errors, importance, threshold]
-    V --> F[Lock Random Forest and threshold]
-    F --> T[Final test evaluation]
-    F --> J[Pipeline + metadata + feature schema]
-    J --> A[FastAPI health / schema / predict]
-    A --> R[React + Vite interface]
-    E -. "Caveat: EDA included full dataset before split" .-> T
+    C --> V[Validation comparison, feature selection, errors, threshold]
+    V --> L[Lock model and threshold]
+    L --> T[One-time final test evaluation]
+    L --> J[Complete fitted pipeline + schema + metadata]
+    J --> A[FastAPI: health / schema / predict]
+    A --> UI[React + Vite interface]
 ```
 
-The selected pipeline includes preprocessing, so the API does not reconstruct
-or fit transformations. The schema and model metadata carry the same ordered
-21-feature contract.
+The notebook compares a prior baseline, four standalone algorithms, and four
+ensembles: Random Forest, AdaBoost, Gradient Boosting, and Stacking. It also
+records cross-validation, randomized search, model diversity, impurity and
+permutation importance, and validation error analysis. SHAP was not run; the
+notebook documents this limitation and retains measured feature-importance
+results.
+
+The API loads the **complete fitted preprocessing/model pipeline** once at
+startup; it does not retrain the model or reproduce preprocessing in the
+frontend. The UI builds its fields from the API schema and shows actual
+predictions and probabilities returned by the saved model.
 
 ## Quick start
 
-### 1. Create the Python environment
+### Requirements
 
-The verified environment used Python **3.13.7**. The full lock pins the tested
-Python environment; `requirements.txt` pins direct project dependencies.
+- Windows PowerShell (commands below use the project’s tested Windows setup)
+- Python **3.13.7**
+- Node.js **22.18.0** and npm **10.9.3** for the frontend
+- The UCI dataset files under `dataset/raw/` to run the notebook
+
+### 1. Set up Python
+
+From the project root:
 
 ```powershell
 py -3.13 -m venv .venv
@@ -129,31 +157,35 @@ py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe .\verify_environment.py
 ```
 
-### 2. Retrieve the official dataset if needed
+### 2. Get the dataset
 
-The notebook uses the files in `dataset/raw/`. If they are not present, fetch
-and verify the official UCI dataset:
+The raw dataset is not included in the repository. If it is not already
+available locally, download and verify it from UCI:
 
 ```powershell
 .\.venv\Scripts\python.exe .\dataset\download_dataset.py
 ```
 
-### 3. Run the notebook
+The downloader saves the dataset and retrieval metadata under
+`dataset/raw/`. See the [dataset notes](dataset/README.md) for source,
+target, and limitations.
+
+### 3. Run the experiment notebook
 
 In VS Code, select `.venv` as the Python interpreter, open
-`notebooks/final_ml_project.ipynb`, then **Restart Kernel and Run All**. A
-command-line option that updates the notebook's saved outputs is:
+[`notebooks/final_ml_project.ipynb`](notebooks/final_ml_project.ipynb), and
+choose **Restart Kernel and Run All**. Or run it from PowerShell:
 
 ```powershell
-.\.venv\Scripts\python.exe -m jupyter nbconvert --to notebook --execute --inplace .\notebooks\final_ml_project.ipynb
+.\.venv\Scripts\python.exe -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=3600 .\notebooks\final_ml_project.ipynb
 ```
 
-The notebook regenerates analysis artifacts and model files. It uses seed 42;
-running it is an experiment/model-artifact operation, not just a report render.
+This executes the complete experiment and regenerates model and analysis
+artifacts. Do not use the test metrics to change the model or threshold.
 
-### 4. Start the local application
+### 4. Start the local app
 
-Run the backend and frontend in two terminals from the project root.
+Open two terminals at the project root.
 
 **Terminal 1 — FastAPI**
 
@@ -161,7 +193,7 @@ Run the backend and frontend in two terminals from the project root.
 .\.venv\Scripts\python.exe -m uvicorn backend.app:app --host 127.0.0.1 --port 8000
 ```
 
-**Terminal 2 — Vite**
+**Terminal 2 — React + Vite**
 
 ```powershell
 Set-Location .\frontend
@@ -169,116 +201,117 @@ npm ci
 npm run dev
 ```
 
-Open <http://localhost:5173>. Local API URL: <http://127.0.0.1:8000>.
-The frontend default is `http://127.0.0.1:8000`; override it in
-`frontend/.env.local` as `VITE_API_BASE_URL` and restart Vite. CORS currently
-allows only `http://localhost:5173`. The frontend was verified with Node
-`22.18.0` and npm `10.9.3`.
+Open the UI at **http://localhost:5173**. The API is at
+**http://127.0.0.1:8000** and interactive API docs are at
+**http://127.0.0.1:8000/docs**.
 
-## API and frontend
+The frontend defaults to `http://127.0.0.1:8000`. To change it, copy
+`frontend/.env.example` to `frontend/.env.local`, set `VITE_API_BASE_URL`,
+and restart Vite. CORS currently allows only `http://localhost:5173`.
 
-| Endpoint | Purpose |
+## API
+
+| Method and route | What it does |
 |---|---|
-| `GET /health` | Service and model-loaded status |
-| `GET /schema` | Ordered model feature definitions and constraints |
-| `POST /predict` | Validates all 21 inputs and calls the saved model pipeline |
+| `GET /health` | Reports service and saved-model load status |
+| `GET /schema` | Returns ordered input definitions, descriptions, and validation constraints |
+| `POST /predict` | Validates all 21 inputs and calls the saved pipeline |
 
-The backend was exercised against the current saved model: `/health` returned
-`model_loaded: true`, `/schema` returned 21 features with no target or ID,
-and a schema-valid synthetic request returned HTTP 200 with finite model
-probabilities summing to approximately 1. The backend does not retrain or
-persist request values. A complete synthetic request/response is in
-[`backend/README.md`](backend/README.md).
+For the complete synthetic request/response example, see
+[`backend/README.md`](backend/README.md). Requests are not stored, and the API
+does not log submitted feature values.
 
-The React interface gets its form fields from `/schema`, posts to `/predict`,
-and displays the API response, model name, threshold, and persistent
-non-diagnostic disclaimer. An earlier manual browser walkthrough exercised
-valid submission, required-field feedback, API-offline/retry, and responsive
-layout. The latest browser smoke test loaded the schema, submitted the
-synthetic example through the UI, matched its class/probabilities to a direct
-API request (within floating-point rounding), and showed client-side feedback
-for `MentHlth=31`. API-offline behavior was not retested after the latest
-numeric-boundary changes. There is no automated frontend test runner
-configured.
-
-## Tests and reproducibility
+## Verify and test
 
 From the project root:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest .\backend\tests -q
 Set-Location .\frontend
-npm ci
 npm run lint
 npm run build
 ```
 
-Latest audit results:
+Most recently verified locally:
 
-- **Backend:** 27 passed; one upstream Starlette/httpx deprecation warning.
-- **Python environment:** `pip check` reported no broken requirements.
-- **Frontend:** `npm ci`, lint, and production build succeeded; npm reported
-  zero vulnerabilities.
-- **Notebook:** fresh-kernel run completed 33/33 code cells with no saved
-  exceptions.
+- Notebook: clean-kernel run, **35/35 code cells executed; no exceptions**.
+- Backend: **27 passed**; one Starlette/httpx deprecation warning.
+- Frontend: lint and production build passed.
+- Model reload: reloaded predictions and probabilities matched the in-memory
+  pipeline for a validation row; no row values or identifier were saved.
+- API smoke check: `/health`, `/schema`, and a schema-valid synthetic
+  `/predict` returned HTTP 200.
 
-The notebook writes 42 CSV tables, one text classification report, and 15
-figures under `artifacts/`. The complete preprocessing/model pipeline,
-metadata, input schema, and reload verification are under `models/`.
+The UI was exercised in an earlier browser smoke test. Browser-level
+API-offline/retry behavior has not been rechecked after the latest
+numeric-validation update; there is no automated browser test runner.
 
-## Project structure
+## Repository map
 
 ```text
 diabetes-ml-ca4/
 ├── artifacts/
-│   ├── figures/            # EDA, comparisons, importance, errors, test results
-│   └── tables/             # Quality, CV, tuning, metrics, and error summaries
-├── backend/                # FastAPI app, pytest suite, API documentation
-├── dataset/                # UCI retrieval/validation and raw data
-├── docs/                   # Rubric audit, deployment guide, README banner
-├── frontend/               # React + TypeScript + Vite
-├── models/                 # joblib pipeline, metadata, feature schema, reload check
-├── notebooks/              # Full executed experiment
-├── reports/                # CA4 final technical report
-├── PROJECT_STATUS.md
-├── requirements.txt
-└── requirements-lock.txt
+│   ├── figures/            # EDA, comparisons, explainability, errors, test results
+│   └── tables/             # Quality, CV, tuning, selection, and metrics
+├── backend/                # FastAPI app, tests, and API instructions
+├── dataset/                # UCI downloader and dataset documentation
+├── docs/                   # Rubric traceability and deployment guide
+├── frontend/               # React + TypeScript + Vite app
+├── models/                 # Fitted pipeline, schema, metadata, reload evidence
+├── notebooks/              # Executed end-to-end experiment
+├── reports/                # Final technical report
+├── PROJECT_STATUS.md       # Current completion status and remaining items
+├── requirements.txt        # Direct Python dependencies
+└── requirements-lock.txt   # Tested Python environment lock
 ```
 
-## Limitations and responsible use
+## Responsible use and limitations
 
-- Historical **U.S. survey** data may include self-reported responses and may
-  not generalize to Indian patients, other populations, care settings, or later
-  time periods.
-- Class 1 combines prediabetes and diabetes. The model predicts the dataset
-  label, not a medical condition or future outcome.
-- Full-dataset EDA before splitting weakens the independence of the test set.
-- Class imbalance, threshold choice, subgroup sample sizes, and false-positive
-  / false-negative trade-offs limit interpretation.
-- Feature importance describes model behavior; it does not prove causation.
-  Subgroup differences are not causal findings or fairness certification.
-- Do not enter real personal health information. The API does not log or
-  persist submitted feature values.
-- Not clinically validated; not for screening, diagnosis, treatment, or
-  clinical decision-making.
+- The dataset represents historical U.S. survey information and may include
+  self-reported responses. It may not generalize to Indian patients, other
+  populations, clinical settings, or later time periods.
+- The target combines prediabetes and diabetes in class 1. The output is a
+  classification of the dataset label—not a diagnosis, medical advice,
+  clinical risk score, or prediction of future disease.
+- The test results are from an internal survey holdout, not external or
+  clinical validation. The validation-selected threshold is not clinically
+  validated.
+- Feature importance describes model behavior; it does not show that a
+  feature causes diabetes. Demographic subgroup comparisons are descriptive,
+  not causal or proof of fairness.
+- Do not submit real personal health information. Inputs are sent only to
+  the configured local API and are not intentionally persisted.
+- The application has no authentication or clinical oversight. It is not for
+  screening, diagnosis, treatment, or clinical decision-making.
+
+## Deployment
+
+**No deployment has been performed** on Render, Azure, or another host. The
+[deployment guide](docs/DEPLOYMENT.md) recommends a Render web service for the
+API plus a Render static site for the frontend, with Azure documented as an
+alternative. A hosted deployment would still require production CORS
+configuration, a frontend API URL, and end-to-end verification. No live URL
+is available.
 
 ## Documentation and citation
 
-- [Rubric-by-rubric audit and corrective actions](docs/CA4_RUBRIC_TRACEABILITY.md)
+- [CA4 requirement traceability](docs/CA4_RUBRIC_TRACEABILITY.md)
 - [Final technical report](reports/CA4_Final_Project_Report.md)
-- [Deployment guide (not executed)](docs/DEPLOYMENT.md)
-- [Project status and remaining work](PROJECT_STATUS.md)
-- [Dataset retrieval and metadata](dataset/README.md)
-- [Backend run/test/API guide](backend/README.md)
-- [Frontend run/build/integration guide](frontend/README.md)
+- [Deployment plan—not executed](docs/DEPLOYMENT.md)
+- [Current project status](PROJECT_STATUS.md)
+- [Dataset source and retrieval](dataset/README.md)
+- [Backend run, API, and tests](backend/README.md)
+- [Frontend run and integration checklist](frontend/README.md)
 
 **Dataset citation**
 
 > CDC Diabetes Health Indicators [Dataset]. (2017). UCI Machine Learning
 > Repository. https://doi.org/10.24432/C53919.
 
-Retrieval page: [UCI dataset 891](https://archive.ics.uci.edu/dataset/891/cdc+diabetes+health+indicators).
+Source: [UCI Machine Learning Repository, dataset 891](https://archive.ics.uci.edu/dataset/891/cdc%2Bdiabetes%2Bhealth%2Bindicators).
 
-**No live deployment has been performed.** The Git repository is on `main`
-tracking `origin/main`; this audit has uncommitted changes. No commit or push
-was made during this audit.
+---
+
+<div align="center">
+  <sub>Built as an academic machine-learning demonstration. No clinical use is intended or supported.</sub>
+</div>

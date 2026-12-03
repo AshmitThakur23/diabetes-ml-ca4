@@ -1,4 +1,4 @@
 feature,observed_minimum,observed_maximum,q1,q3,iqr_lower_screen,iqr_upper_screen,below_screen_count,above_screen_count,screened_count_not_removed
-BMI,12.0,98.0,24.0,31.0,13.5,41.5,27,9820,9847
-MentHlth,0.0,30.0,0.0,2.0,-3.0,5.0,0,36208,36208
-PhysHlth,0.0,30.0,0.0,3.0,-4.5,7.5,0,40949,40949
+BMI,12.0,98.0,24.0,31.0,13.5,41.5,19,6884,6903
+MentHlth,0.0,30.0,0.0,2.0,-3.0,5.0,0,25423,25423
+PhysHlth,0.0,30.0,0.0,3.0,-4.5,7.5,0,28631,28631

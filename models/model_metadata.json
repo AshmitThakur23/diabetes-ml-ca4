@@ -73,7 +73,7 @@
     "citation": "CDC Diabetes Health Indicators. UCI Machine Learning Repository, dataset 891. https://archive.ics.uci.edu/dataset/891/cdc%2Bdiabetes%2Bhealth%2Bindicators.",
     "retrieved_at": "2026-11-30T21:36:23+05:30"
   },
-  "training_date_utc": "2026-11-30T19:30:37.806782+00:00",
+  "training_date_utc": "2026-12-03T20:50:57.044432+00:00",
   "scikit_learn_version": "1.9.1",
   "model_parameters": {
     "bootstrap": true,
@@ -180,7 +180,49 @@
       3309
     ]
   ],
-  "fit_scope": "Fitted on training split only; validation used for model/threshold selection; test used for final evaluation only in this stage.",
-  "test_holdout_caveat": "Earlier full-dataset EDA included rows later assigned to the test split, so this is not a pristine blind holdout. The test metrics are descriptive and should not be presented as an unbiased external estimate.",
+  "fit_scope": "Fitted on training split only; validation used for model/threshold selection; test used once for final evaluation after the model and threshold were locked.",
+  "test_holdout_caveat": "The fixed stratified test partition was created before data-value EDA and was not used for quality summaries, fitting, feature selection, tuning, model selection, or threshold setting. It was evaluated once after the model and threshold were locked; it is still an internal U.S. survey holdout, not external or clinical validation.",
+  "feature_selection_validation_only": {
+    "method": "SelectFromModel with a training-fitted Random Forest selector, capped at 12 transformed inputs; a matching Random Forest was fitted on selected inputs.",
+    "selected_transformed_features": [
+      "numeric__BMI",
+      "numeric__MentHlth",
+      "numeric__PhysHlth",
+      "binary_ordinal__HighBP",
+      "binary_ordinal__HighChol",
+      "binary_ordinal__HeartDiseaseorAttack",
+      "binary_ordinal__GenHlth",
+      "binary_ordinal__DiffWalk",
+      "binary_ordinal__Sex",
+      "binary_ordinal__Age",
+      "binary_ordinal__Education",
+      "binary_ordinal__Income"
+    ],
+    "all_features_validation_metrics": {
+      "validation_average_precision": 0.42222723268736234,
+      "validation_roc_auc": 0.8243701008693248,
+      "validation_precision_at_0_5": 0.30841472577009765,
+      "validation_recall_at_0_5": 0.7742361373066767,
+      "validation_f1_at_0_5": 0.44111326026219644,
+      "source_feature_count": 21,
+      "selected_transformed_feature_count": 21,
+      "selector_fit_scope": "training rows only",
+      "validation_rows": 38052,
+      "test_used": false
+    },
+    "selected_features_validation_metrics": {
+      "validation_average_precision": 0.4183217136478823,
+      "validation_roc_auc": 0.8223155341063865,
+      "validation_precision_at_0_5": 0.3073521696769842,
+      "validation_recall_at_0_5": 0.7734817050169748,
+      "validation_f1_at_0_5": 0.4399034593724859,
+      "source_feature_count": 21,
+      "selected_transformed_feature_count": 12,
+      "selector_fit_scope": "training rows only",
+      "validation_rows": 38052,
+      "test_used": false
+    },
+    "decision": "Retain all transformed inputs: the capped selector did not improve the documented validation ranking metrics; no test data informed this choice."
+  },
   "interpretation_scope": "Academic survey-based classification of the dataset label; not a diagnosis, medical advice, clinical risk score, or prediction of future disease."
 }

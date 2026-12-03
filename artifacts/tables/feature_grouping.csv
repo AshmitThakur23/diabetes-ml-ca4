@@ -2,7 +2,7 @@ feature,group,dtype,uci_type,observed_minimum,observed_maximum,observed_unique_c
 HighBP,binary,int64,Binary,0,1,2,0 = no high BP 1 = high BP
 HighChol,binary,int64,Binary,0,1,2,0 = no high cholesterol 1 = high cholesterol
 CholCheck,binary,int64,Binary,0,1,2,0 = no cholesterol check in 5 years 1 = yes cholesterol check in 5 years
-BMI,numeric/count,int64,Integer,12,98,84,Body Mass Index
+BMI,numeric/count,int64,Integer,12,98,80,Body Mass Index
 Smoker,binary,int64,Binary,0,1,2,Have you smoked at least 100 cigarettes in your entire life? [Note: 5 packs = 100 cigarettes] 0 = no 1 = yes
 Stroke,binary,int64,Binary,0,1,2,(Ever told) you had a stroke. 0 = no 1 = yes
 HeartDiseaseorAttack,binary,int64,Binary,0,1,2,coronary heart disease (CHD) or myocardial infarction (MI) 0 = no 1 = yes

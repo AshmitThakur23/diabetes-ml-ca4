@@ -1,5 +1,5 @@
 {
-  "schema_version": 3,
+  "schema_version": 4,
   "dataset": {
     "name": "CDC Diabetes Health Indicators",
     "uci_dataset_id": 891,
@@ -165,15 +165,15 @@
       "description": "Body Mass Index",
       "units": null,
       "allowed_values": null,
+      "numeric_constraints": {
+        "minimum_exclusive": 0
+      },
       "training_observed_unique_count": 80,
       "training_observed_values": null,
       "training_observed_range": [
         12,
         98
       ],
-      "numeric_constraints": {
-        "minimum_exclusive": 0
-      },
       "validation_rule": "Require a finite, positive numeric BMI value; no upper clinical cutoff is enforced. Missing values are median-imputed within the fitted pipeline. The recorded training range is descriptive, not an enforced clinical limit."
     },
     {
@@ -443,17 +443,17 @@
       "description": "Now thinking about your mental health, which includes stress, depression, and problems with emotions, for how many days during the past 30 days was your mental health not good? scale 1-30 days",
       "units": null,
       "allowed_values": null,
+      "numeric_constraints": {
+        "minimum": 0,
+        "maximum": 30,
+        "integer_only": true
+      },
       "training_observed_unique_count": 31,
       "training_observed_values": null,
       "training_observed_range": [
         0,
         30
       ],
-      "numeric_constraints": {
-        "minimum": 0,
-        "maximum": 30,
-        "integer_only": true
-      },
       "validation_rule": "Require a whole-number count of days from 0 through 30, supported by the UCI question's 30-day recall period. Missing values are median-imputed within the fitted pipeline."
     },
     {
@@ -467,17 +467,17 @@
       "description": "Now thinking about your physical health, which includes physical illness and injury, for how many days during the past 30 days was your physical health not good? scale 1-30 days",
       "units": null,
       "allowed_values": null,
+      "numeric_constraints": {
+        "minimum": 0,
+        "maximum": 30,
+        "integer_only": true
+      },
       "training_observed_unique_count": 31,
       "training_observed_values": null,
       "training_observed_range": [
         0,
         30
       ],
-      "numeric_constraints": {
-        "minimum": 0,
-        "maximum": 30,
-        "integer_only": true
-      },
       "validation_rule": "Require a whole-number count of days from 0 through 30, supported by the UCI question's 30-day recall period. Missing values are median-imputed within the fitted pipeline."
     },
     {
@@ -688,8 +688,8 @@
       "validation": 38052,
       "test": 38052
     },
-    "test_previously_seen_in_full_dataset_eda": true,
-    "limitation": "The held-out test partition is not a pristine blind holdout because earlier EDA examined the full dataset before splitting."
+    "test_previously_seen_in_full_dataset_eda": false,
+    "limitation": "Test feature values and labels are withheld from descriptive summaries and all model-selection decisions until the single final locked-model evaluation."
   },
   "preprocessing": {
     "scale_sensitive": "Numeric/count: median imputation + StandardScaler; binary/ordinal: most-frequent imputation + OneHotEncoder(handle_unknown='ignore').",

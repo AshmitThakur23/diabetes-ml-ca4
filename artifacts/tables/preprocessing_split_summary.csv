@@ -1,4 +1,4 @@
-split,rows,percent_of_dataset,class_0_count,class_0_percent_within_split,class_1_count,class_1_percent_within_split,random_state,preprocessor_fit_scope,preprocessing_action
-train,177576,70.0,152834,86.06681083029238,24742,13.93318916970762,42,training split only,"fit, then transform"
-validation,38052,15.0,32750,86.06643540418375,5302,13.93356459581625,42,training split only,transform only with training-fitted preprocessor
-test,38052,15.0,32750,86.06643540418375,5302,13.93356459581625,42,training split only,not used for preprocessing fit; reserved for final evaluation
+split,rows,percent_of_source_rows,random_state,class_0_count,class_0_percent_within_split,class_1_count,class_1_percent_within_split,class_distribution_status,preprocessor_fit_scope,preprocessing_action
+train,177576,70.0,42,152834,86.06681083029238,24742,13.93318916970762,training/validation partition,training split only,"fit, then transform"
+validation,38052,15.0,42,32750,86.06643540418375,5302,13.93356459581625,training/validation partition,training split only,transform only with training-fitted preprocessor
+test,38052,15.0,42,,,,,withheld until final locked evaluation,training split only,not used for preprocessing fit; reserved for final evaluation

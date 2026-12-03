@@ -15,10 +15,12 @@ classifier. On the fixed test partition, at the validation-selected threshold
 of `0.61`, it achieved accuracy `0.798618`, balanced accuracy `0.725487`,
 precision `0.368527`, recall `0.624104`, F1 `0.463413`, ROC-AUC `0.826664`,
 and average precision `0.424414`. These are measured outputs, but the
-notebook's EDA examined the full dataset before the split. Consequently, the
-test partition is not a pristine blind holdout and these metrics must not be
-presented as unbiased external performance. This prototype is an academic
-survey-label classifier, not a medical diagnosis or clinical tool.
+notebook creates the fixed stratified split before data-value quality
+summaries and EDA, fits the selector and model on training rows, and uses
+validation rows for comparisons and threshold selection. The test partition
+is evaluated once after model and threshold lock. It remains an internal U.S.
+survey holdout, not external or clinical validation. This prototype is an
+academic survey-label classifier, not a medical diagnosis or clinical tool.
 
 ## 1. Problem statement and objectives
 
@@ -78,33 +80,36 @@ validation rules are persisted in `models/feature_schema.json`.
 
 ## 4. Data quality and cleaning
 
-The acquired raw table has **253,680 rows and 23 columns**: one identifier,
-21 candidate features, and one target. The analysis found:
+The verified UCI extract contains **253,680 rows and 23 columns**: one
+identifier, 21 candidate features, and one target. The fixed split reserves
+177,576 rows for training. Data-value quality checks below are performed on
+that training partition only; source-row count and column count come from the
+verified file and retrieval metadata.
 
 | Check | Result |
 |---|---:|
-| Rows before checks | 253,680 |
-| Rows after checks | 253,680 |
-| Rows removed | 0 |
-| Total missing cells | 0 |
-| Duplicate full raw rows including IDs | 0 |
-| Duplicate feature/target rows after excluding IDs | 24,206 |
-| Class 0 | 218,334 |
-| Class 1 | 35,346 |
+| Source rows recorded in metadata | 253,680 |
+| Training rows before checks | 177,576 |
+| Training rows after checks | 177,576 |
+| Training rows removed | 0 |
+| Missing cells in training rows | 0 |
+| Duplicate full training rows including IDs | 0 |
+| Duplicate training feature/target rows after excluding IDs | 14,391 |
+| Training class 0 | 152,834 |
+| Training class 1 | 24,742 |
 
-Repeated feature/target combinations were reported rather than silently
-deleted; distinct survey responses can have the same encoded values. No row
-deduplication or imputation was necessary for this dataset. Imputers remain in
-the preprocessing pipelines to make the fitted inference workflow robust.
-The separate `ID` is preserved only in the raw audit dataset and is excluded
-from all model inputs.
+Repeated training feature/target combinations were reported rather than
+silently deleted; identical encoded profiles do not establish duplicate
+people. No training rows were removed. Imputers remain in the preprocessing
+pipelines as safeguards for inference. The separate `ID` is preserved only
+for source auditing and excluded from all model inputs.
 
 ## 5. Exploratory data analysis
 
-The class distribution is imbalanced: class 0 is approximately **86.07%** and
-class 1 approximately **13.93%**. This makes accuracy alone insufficient: the
-prior `DummyClassifier` obtains about `0.8607` accuracy while class-1 recall
-is `0.0`.
+The training class distribution is imbalanced: class 0 is **86.07%** and class
+1 is **13.93%**. This makes accuracy alone insufficient: the prior
+`DummyClassifier` obtains about `0.8607` accuracy while class-1 recall is
+`0.0`. These are training-sample shares, not population prevalence.
 
 The notebook includes target distribution, binary indicator frequencies,
 health-category comparisons, BMI summaries, feature/target association
@@ -113,24 +118,21 @@ Spearman associations with the binary target were:
 
 | Feature | Spearman rho |
 |---|---:|
-| `GenHlth` | 0.2877 |
-| `HighBP` | 0.2631 |
-| `BMI` | 0.2263 |
+| `GenHlth` | 0.2872 |
+| `HighBP` | 0.2642 |
+| `BMI` | 0.2278 |
 
-The median BMI values were 27 (IQR 24–31) for class 0 and 31 (IQR 27–35) for
-class 1. These are descriptive associations and distributions, not causal
-effects or individual-level medical interpretations.
+In the training rows, the median BMI values were 27 (IQR 24–31) for class 0
+and 31 (IQR 27–36) for class 1. These are descriptive associations and
+distributions, not causal effects or individual-level medical interpretations.
 
 ![Dataset target distribution](../artifacts/figures/01_target_distribution.png)
 
-**Important analysis limitation:** the EDA was performed on the complete
-dataset before train/validation/test splitting. Therefore, some descriptive
-analysis included observations later assigned to the test set. This
-compromises the strict independence of the test partition even though the
-notebook subsequently reserved test rows from tuning, threshold selection,
-feature selection, and model selection. A clean research rerun should split
-first and restrict exploratory/model-selection decisions to training and
-validation data.
+**Leakage control:** the stratified split is created immediately after raw
+schema checks and before feature-value quality summaries or target-oriented
+EDA. The EDA tables and plots use training rows only. Validation rows are
+reserved for comparison and selection; test values and labels are withheld
+until the single final evaluation after the model and threshold are locked.
 
 ## 6. Preprocessing, split, and leakage controls
 
@@ -141,32 +143,43 @@ stratified split with seed `42` produced:
 |---|---:|---:|---:|
 | Train | 177,576 | 152,834 | 24,742 |
 | Validation | 38,052 | 32,750 | 5,302 |
-| Test | 38,052 | 32,750 | 5,302 |
+| Test | 38,052 | Withheld until final evaluation | Withheld until final evaluation |
 
 Scale-sensitive pipelines used median imputation and scaling for numeric/count
 features and most-frequent imputation plus one-hot encoding for binary and
 ordinal features. Tree-oriented preprocessing imputed fields but retained
 numeric codes rather than scaling or one-hot encoding them. All learned
 transformations were fitted on training data within Scikit-learn pipelines.
-The notebook checked split disjointness, class proportions, feature order,
-training-only fitting, and validation transformation.
+The notebook checked split disjointness, train/validation class proportions,
+feature order, training-only fitting, and validation transformation. The
+test split's feature and target summaries are not used in model selection.
 
 The final fitted model remains trained on the original training split;
-validation data were used for selection and threshold choice. The test data
-were used for the final locked-model evaluation only during the model
-selection/evaluation stage. The preceding full-data EDA caveat means the
-overall holdout protocol is still **PARTIAL**, not strictly blind.
+validation data were used for model selection and threshold choice. The test
+data were evaluated once after those decisions were locked. The test is an
+internal holdout from this U.S. survey dataset and does not provide external
+or clinical validation.
 
 ## 7. Feature engineering and selection
 
-No additional derived features were created and no feature-selection
-algorithm was run. The project keeps all 21 source features and applies
-preprocessing transformations within pipelines. This decision avoids
-unvalidated feature removal, but it does not satisfy a strict interpretation
-of a requirement to demonstrate an actual feature engineering/selection
-experiment. A future comparison should define candidate transformations
-using training data only and select them with validation evidence, without
-using the current test set.
+No derived feature was introduced: the source already supplies the survey
+indicators, and no validated rule justified combining them. An embedded
+`SelectFromModel` experiment was run using a Random Forest selector fitted on
+training rows and a matching Random Forest evaluated on validation rows. At
+the reference threshold 0.5:
+
+| Candidate | Transformed inputs | Validation AP | ROC-AUC | Precision | Recall | F1 |
+|---|---:|---:|---:|---:|---:|---:|
+| All transformed inputs | 21 | 0.422227 | 0.824370 | 0.308415 | 0.774236 | 0.441113 |
+| `SelectFromModel` top 12 | 12 | 0.418322 | 0.822316 | 0.307352 | 0.773482 | 0.439903 |
+
+The capped selector did not improve the documented validation metrics, so the
+all-feature policy was retained. The selected transformed inputs were BMI,
+MentHlth, PhysHlth, HighBP, HighChol, HeartDiseaseorAttack, GenHlth, DiffWalk,
+Sex, Age, Education, and Income. This selection used neither test features
+nor test labels. The comparison and list are saved in
+`artifacts/tables/feature_selection_validation_comparison.csv` and
+`artifacts/tables/feature_selection_selected_features.csv`.
 
 ## 8. Models and evaluation method
 
@@ -310,10 +323,10 @@ test partition once:
 
 ![Final locked-model test confusion matrix](../artifacts/figures/final_test_confusion_matrix.png)
 
-No model change was made after these results. However, the full-data EDA before
-splitting means this result is not a pristine independent holdout estimate.
-It should be reported with that caveat and not described as expected
-real-world, clinical, or external performance.
+No model change was made after these results. The test set was not used for
+EDA, feature selection, tuning, model selection, or threshold setting. It
+remains an internal holdout from historical U.S. survey data and must not be
+described as expected real-world, clinical, or external performance.
 
 ## 14. Pipeline persistence and inference schema
 
@@ -322,9 +335,11 @@ pipeline and Random Forest estimator. `models/model_metadata.json` records
 the model, target labels, feature order, threshold, seed, source, versions,
 training/CV/validation/test metrics, and the holdout caveat.
 `models/feature_schema.json` stores 21 feature descriptions, types, allowed
-codes/rules, and order. The reload verification reports matching
-probabilities and thresholded predictions, matching schema order, and no
-stored raw probe values or ID.
+codes/rules, and order. Metadata records the training-only selector
+comparison, actual validation/CV/test metrics, and the internal-holdout
+limitation. The reload verification reports matching probabilities and
+thresholded predictions, matching schema order, and no stored raw probe
+values or ID.
 
 ## 15. Backend and frontend
 
@@ -341,35 +356,33 @@ After the final notebook rerun, the current TestClient check returned:
 - `/health`: `status=ok`, `model_loaded=true`, model `Random Forest`.
 - `/schema`: 21 features; no target or ID field.
 - Synthetic `/predict`: HTTP 200; class `0` (`No diabetes`); probabilities
-  `0.9014818609542715` for class 0 and `0.09851813904572834` for class 1;
+  `0.9030364597421062` for class 0 and `0.09696354025789365` for class 1;
   threshold `0.61`. The probabilities sum to approximately 1.
 
 The React/TypeScript/Vite frontend obtains field definitions from `/schema`,
 sends requests to `/predict`, and renders actual backend results. It has
 required-field and value feedback, loading and error states, reset behavior,
-and a persistent academic/non-diagnostic disclaimer. In the latest browser
-smoke test at `http://localhost:5173`, it fetched all 21 feature definitions,
-submitted the labelled synthetic example, and displayed class 0 with class-0
-probability `0.8317276737122974` and class-1 probability
-`0.16827232628770264`. A direct API request for the same synthetic values
-returned class 0 and probabilities `0.8317276737122973` and
-`0.16827232628770264`; the difference is floating-point rounding only. The UI
-also displayed a field-level error when `MentHlth=31`. API-offline behavior
-was not retested after these latest changes. No frontend automated test runner
-is configured.
+and a persistent academic/non-diagnostic disclaimer. A previously completed
+browser smoke test at `http://localhost:5173` fetched all 21 feature
+definitions, submitted the labelled synthetic example, matched its displayed
+class/probabilities to a direct API request within floating-point rounding,
+and showed a field-level error for `MentHlth=31`. That browser walk-through
+was not repeated after this final notebook/model-artifact regeneration; the
+frontend source itself was unchanged. API-offline behavior was not retested.
+No frontend automated test runner is configured.
 
 ## 16. Test and build results
 
 | Check | Actual result |
 |---|---|
-| Notebook clean-kernel execution | 33/33 code cells; no exceptions |
+| Notebook clean-kernel execution | 35/35 code cells; no exceptions |
 | Backend pytest | 27 passed; one Starlette/httpx deprecation warning |
 | Python dependency consistency | `pip check`: no broken requirements |
 | Frontend lockfile install | `npm ci`: succeeded; zero vulnerabilities reported |
 | Frontend lint | `npm run lint`: succeeded |
 | Frontend production build | `npm run build`: succeeded |
 | Browser-to-API smoke test | Synthetic UI submission matched direct API output within floating-point rounding; `MentHlth=31` rejected in the UI |
-| Browser API-offline handling | Not retested after the final numeric-validation changes |
+| Browser API-offline handling | Not retested after the numeric-validation changes |
 | PDF/DOCX export | Not generated or inspected; the deliverable is Markdown. Microsoft Word is installed, but no non-interactive Markdown-to-PDF/DOCX conversion workflow was available in this audit |
 
 ## 17. Reproducibility and project architecture
@@ -384,8 +397,8 @@ Main components:
 
 - `notebooks/final_ml_project.ipynb`: end-to-end experiment and report.
 - `dataset/`: UCI downloader, source metadata, and acquired raw dataset.
-- `artifacts/figures/` and `artifacts/tables/`: 15 visualizations, 42 CSV
-  tables, and one text classification report.
+- `artifacts/figures/` and `artifacts/tables/`: 16 visualizations, 45 CSV
+  tables, plus JSON/text reports.
 - `models/`: fitted pipeline, metadata, feature schema, reload verification.
 - `backend/`: FastAPI app and pytest suite.
 - `frontend/`: React/Vite user interface.
@@ -393,11 +406,11 @@ Main components:
 
 ## 18. Deployment information
 
-No deployment was performed. `docs/DEPLOYMENT.md` describes an example static
-frontend plus Python ASGI backend deployment, exact build/start commands,
-required model artifact handling, `VITE_API_BASE_URL`, exact-origin CORS
-configuration, and pre-release checks. No cloud URLs or live status are
-claimed.
+No deployment was performed. Render has not been used. `docs/DEPLOYMENT.md`
+recommends a Render static frontend plus Python ASGI backend for a student
+demo, documents an Azure alternative, and records the model-artifact,
+`VITE_API_BASE_URL`, exact-origin CORS, and verification requirements. No
+cloud URLs or live status are claimed.
 
 ## 19. Limitations, ethics, fairness, and privacy
 
@@ -406,8 +419,8 @@ claimed.
   populations, clinical settings, or later periods.
 - The label combines prediabetes and diabetes in class 1. Survey encoding is
   not equivalent to a clinical diagnosis.
-- Full-dataset EDA before the split weakens the independence of the final test
-  results.
+- The final test partition is an internal holdout from historical U.S. survey
+  data, not an external or clinical validation set.
 - Class imbalance, low positive-class precision, selected threshold, and
   subgroup sample sizes affect error interpretation.
 - Age, sex, and other demographic slices are descriptive only. No causal
@@ -423,19 +436,15 @@ claimed.
 
 ## 20. Future work
 
-1. Redesign the experiment so splitting precedes EDA and reserve a genuinely
-   untouched test set or independent dataset.
-2. Add and validate a clearly motivated feature engineering/selection
-   experiment using training-only fitting and validation-only selection.
-3. Re-run the full comparison and evaluation without test leakage, then update
-   all exported results and documentation together.
-4. Repeat the interactive browser/API integration after numeric validation
+1. Evaluate on a genuinely external or newly collected holdout when an
+   appropriate, ethically sourced dataset is available.
+2. Repeat the interactive browser/API integration after numeric validation
    changes; add automated browser-level tests if required.
-5. Export the report to PDF/DOCX if the professor requires a formatted
+3. Export the report to PDF/DOCX if the professor requires a formatted
    document submission, then inspect the rendered output.
-6. Consider calibration and fairness analyses only with a documented
+4. Consider calibration and fairness analyses only with a documented
    research question, appropriate data, and no clinical claims.
-7. Perform deployment only after runtime, privacy, security, and hosting
+5. Perform deployment only after runtime, privacy, security, and hosting
    requirements are approved; record real deployment evidence.
 
 ## Conclusion

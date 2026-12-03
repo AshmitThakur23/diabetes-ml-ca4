@@ -1,0 +1,3 @@
+candidate,validation_average_precision,validation_roc_auc,validation_precision_at_0_5,validation_recall_at_0_5,validation_f1_at_0_5,source_feature_count,selected_transformed_feature_count,selector_fit_scope,validation_rows,test_used
+all_transformed_features,0.42222723268736234,0.8243701008693248,0.30841472577009765,0.7742361373066767,0.44111326026219644,21,21,training rows only,38052,False
+SelectFromModel_top_12,0.4183217136478823,0.8223155341063865,0.3073521696769842,0.7734817050169748,0.4399034593724859,21,12,training rows only,38052,False

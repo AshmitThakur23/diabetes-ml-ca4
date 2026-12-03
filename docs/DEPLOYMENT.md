@@ -1,24 +1,62 @@
 # Deployment Guide (Not Executed)
 
-This guide describes a possible deployment path; **no cloud resources have
-been created and no public deployment has been tested**. Treat all URLs below
-as placeholders.
+**No hosting platform has been used.** The app has not been deployed to
+Render, Azure, or another provider; no cloud resources or public URLs exist.
+This guide is a deployment plan only.
 
-## Suggested architecture
+## Recommended student-demo option: Render
 
-- Publish the Vite build as a static site (for example, Azure Static Web Apps).
-- Host `backend.app:app` as a Python ASGI web service (for example, Azure App
-  Service for Python or a container-based web service).
-- Package the matching `models/model_pipeline.joblib`,
-  `models/model_metadata.json`, and `models/feature_schema.json` with the
-  backend. The API requires these at startup and does not train a model.
-- Do not deploy the raw survey CSV unless there is a separate, justified need;
-  it is not required for inference.
+For a straightforward course demonstration, use one Render **Web Service**
+for FastAPI and one Render **Static Site** for the Vite build. This is a
+recommendation, not a configured or tested deployment. Verify current Render
+runtime availability, pricing, and plan limits before creating services.
+
+1. Connect the GitHub repository and create a Python web service from the
+   repository root.
+2. Set the build command to install `requirements-lock.txt` and the start
+   command to bind to the provider's `PORT`, for example:
+
+   ```sh
+   # Build command
+   python -m pip install -r requirements-lock.txt
+
+   # Start command
+   python -m uvicorn backend.app:app --host 0.0.0.0 --port "${PORT:-8000}"
+   ```
+
+3. Keep `models/model_pipeline.joblib`, `models/model_metadata.json`, and
+   `models/feature_schema.json` alongside the backend at the paths expected by
+   `backend/app.py`. These tracked inference artifacts are required at startup;
+   the API does not train a model.
+4. Create a Static Site with `frontend/` as the root directory, build using
+   `npm ci && npm run build`, and publish `dist/`. Set
+   `VITE_API_BASE_URL` to the actual API URL in the static site's build
+   environment.
+5. Before deployment, configure the backend CORS allowlist for the exact
+   static-site HTTPS origin, then redeploy the backend and test browser
+   preflight and requests. The current backend allows only the local
+   development origin; do not use a wildcard.
+6. Verify `/health`, `/schema`, valid synthetic `/predict`, invalid-input
+   rejection, and the UI's displayed response. Record URLs only after these
+   checks pass.
+
+There is no `render.yaml` or Render-specific configuration in this repository.
+Do not submit placeholder URLs as deployment evidence.
+
+## Azure alternative
+
+The same architecture can use Azure Static Web Apps for the frontend and
+Azure App Service for Python or a container-based service for the API.
+Configure the frontend build-time `VITE_API_BASE_URL`, update the exact-origin
+CORS allowlist, package the three matching model artifacts, and run the same
+endpoint and UI verification checklist. No Azure resource has been created.
+
+## Runtime and model compatibility
 
 Before choosing a managed runtime, verify that it supports the tested Python
 version and the pinned dependency set. The model was saved with
-Scikit-learn `1.9.1`; load only trusted model artifacts produced by this
-project.
+Python `3.13.7` and Scikit-learn `1.9.1`; load only trusted model artifacts
+produced by this project.
 
 ## Frontend build and configuration
 
@@ -103,6 +141,6 @@ If the frontend origin changes, rebuild the frontend with its matching
 The application is an educational classification of a historical U.S. survey
 label, not a medical product. It has no clinical validation, no user accounts,
 no patient-history storage, no authentication, and no production monitoring.
-The existing final test metrics are limited by full-dataset EDA before the
-split. Deployment does not remove these research limitations or establish
-clinical suitability.
+The test partition is an internal survey holdout, not external or clinical
+validation. Deployment does not remove these research limitations or
+establish clinical suitability.

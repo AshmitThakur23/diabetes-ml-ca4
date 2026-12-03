@@ -1,9 +1,10 @@
 {
   "pipeline_file": "model_pipeline.joblib",
-  "validation_probe_count": 1,
-  "probability_outputs_match": true,
-  "thresholded_class_predictions_match": true,
-  "schema_feature_order_matches": true,
-  "raw_input_values_saved": false,
-  "row_index_or_identifier_saved": false
+  "validation_sample_values_persisted": false,
+  "row_identifier_persisted": false,
+  "class_1_probability_match": true,
+  "thresholded_prediction_match": true,
+  "maximum_absolute_probability_difference": 0.0,
+  "prediction": 0,
+  "threshold": 0.61
 }

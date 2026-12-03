@@ -1,0 +1,13 @@
+selected_transformed_feature
+numeric__BMI
+numeric__MentHlth
+numeric__PhysHlth
+binary_ordinal__HighBP
+binary_ordinal__HighChol
+binary_ordinal__HeartDiseaseorAttack
+binary_ordinal__GenHlth
+binary_ordinal__DiffWalk
+binary_ordinal__Sex
+binary_ordinal__Age
+binary_ordinal__Education
+binary_ordinal__Income
