@@ -26,7 +26,7 @@ async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
     response = await fetch(`${API_BASE_URL}${path}`, init)
   } catch (error) {
     if (error instanceof DOMException && error.name === 'AbortError') throw error
-    throw new Error('Unable to reach the local API. Check that the backend is running.')
+    throw new Error('Unable to reach the backend API. Check that the service is available.')
   }
 
   const payload: unknown = await response.json().catch(() => null)

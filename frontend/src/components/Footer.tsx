@@ -15,7 +15,7 @@ function Footer() {
         </a>
         .
       </p>
-      <span className="footer-note">Local API · No input history stored</span>
+      <span className="footer-note">Backend API · No prediction history stored</span>
     </footer>
   )
 }

@@ -86,19 +86,19 @@ function App() {
         <section className="workspace-section" id="predict" aria-labelledby="workspace-title">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">Local model workspace</p>
+              <p className="eyebrow">Model workspace</p>
               <h2 id="workspace-title">Explore a survey-based classification</h2>
             </div>
             <span className="privacy-note">
               <span className="privacy-dot" aria-hidden="true" />
-              Inputs are sent only to this local API
+              Sent to backend API · No prediction history
             </span>
           </div>
 
           {isLoading && (
             <div className="state-card" role="status">
               <span className="loading-spinner" aria-hidden="true" />
-              Connecting to the local model service…
+              Connecting to the backend model API…
             </div>
           )}
 

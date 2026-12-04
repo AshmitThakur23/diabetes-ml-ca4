@@ -1,15 +1,18 @@
-# Deployment Guide (Not Executed)
+# Deployment Guide
 
-**No hosting platform has been used.** The app has not been deployed to
-Render, Azure, or another provider; no cloud resources or public URLs exist.
-This guide is a deployment plan only.
+## Current Render deployment
 
-## Recommended student-demo option: Render
+The app currently runs as two Render services:
 
-For a straightforward course demonstration, use one Render **Web Service**
-for FastAPI and one Render **Static Site** for the Vite build. This is a
-recommendation, not a configured or tested deployment. Verify current Render
-runtime availability, pricing, and plan limits before creating services.
+- Frontend Static Site: <https://diabetes-ml-ca4-1o.onrender.com>
+- Backend Web Service: <https://diabetes-ml-ca4.onrender.com>
+
+The backend `/health` endpoint and the frontend-origin CORS preflight have
+been verified. This repository has no `render.yaml`; service settings are
+managed in the Render dashboard. The steps below describe the architecture
+and checks to use when reproducing or updating the deployment.
+
+## Render service configuration
 
 1. Connect the GitHub repository and create a Python web service from the
    repository root.
@@ -34,14 +37,14 @@ runtime availability, pricing, and plan limits before creating services.
    environment.
 5. Before deployment, configure the backend CORS allowlist for the exact
    static-site HTTPS origin, then redeploy the backend and test browser
-   preflight and requests. The current backend allows only the local
-   development origin; do not use a wildcard.
+   preflight and requests. The current production origin is
+   `https://diabetes-ml-ca4-1o.onrender.com`; do not use a wildcard.
 6. Verify `/health`, `/schema`, valid synthetic `/predict`, invalid-input
    rejection, and the UI's displayed response. Record URLs only after these
    checks pass.
 
 There is no `render.yaml` or Render-specific configuration in this repository.
-Do not submit placeholder URLs as deployment evidence.
+Check the Render dashboard for current build settings and service status.
 
 ## Azure alternative
 

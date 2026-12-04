@@ -912,6 +912,17 @@ h1 span {
   font-size: 17px;
 }
 
+.result-scope-note {
+  margin: -7px 0 15px;
+  padding: 10px 11px;
+  border: 1px solid #e7dcc2;
+  border-radius: 8px;
+  color: #6b5b3e;
+  background: #fffaf0;
+  font-size: 9px;
+  line-height: 1.6;
+}
+
 .result-empty {
   display: flex;
   min-height: 245px;

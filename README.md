@@ -42,7 +42,7 @@ response.
 | **EDA and selector fitting** | Training partition only |
 | **Selected pipeline** | Training-fitted preprocessing + Random Forest |
 | **Application** | FastAPI inference API + schema-driven React form |
-| **Deployment** | Not deployed; Render is documented as an option, not a live service |
+| **Deployment** | Render frontend and API are live; see the verified URLs below |
 
 > [!IMPORTANT]
 > The target is a **historical survey label**, not a clinical diagnosis. Class
@@ -279,25 +279,28 @@ diabetes-ml-ca4/
 - Feature importance describes model behavior; it does not show that a
   feature causes diabetes. Demographic subgroup comparisons are descriptive,
   not causal or proof of fairness.
-- Do not submit real personal health information. Inputs are sent only to
-  the configured local API and are not intentionally persisted.
+- Do not submit real personal health information. Inputs are sent to the
+  configured backend API and prediction history is not intentionally stored.
 - The application has no authentication or clinical oversight. It is not for
   screening, diagnosis, treatment, or clinical decision-making.
 
 ## Deployment
 
-**No deployment has been performed** on Render, Azure, or another host. The
-[deployment guide](docs/DEPLOYMENT.md) recommends a Render web service for the
-API plus a Render static site for the frontend, with Azure documented as an
-alternative. A hosted deployment would still require production CORS
-configuration, a frontend API URL, and end-to-end verification. No live URL
-is available.
+The app is deployed as two Render services:
+
+- Frontend: <https://diabetes-ml-ca4-1o.onrender.com>
+- Backend API: <https://diabetes-ml-ca4.onrender.com>
+
+The backend health endpoint and the frontend-origin CORS preflight were
+verified. See the [deployment guide](docs/DEPLOYMENT.md) for the service
+architecture and checks to repeat after future deployments. Hosting does not
+remove the model's U.S.-survey and non-clinical limitations.
 
 ## Documentation and citation
 
 - [CA4 requirement traceability](docs/CA4_RUBRIC_TRACEABILITY.md)
 - [Final technical report](reports/CA4_Final_Project_Report.md)
-- [Deployment plan—not executed](docs/DEPLOYMENT.md)
+- [Deployment guide and current Render URLs](docs/DEPLOYMENT.md)
 - [Current project status](PROJECT_STATUS.md)
 - [Dataset source and retrieval](dataset/README.md)
 - [Backend run, API, and tests](backend/README.md)

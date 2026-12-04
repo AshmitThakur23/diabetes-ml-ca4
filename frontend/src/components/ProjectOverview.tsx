@@ -17,8 +17,8 @@ function ProjectOverview({ featureCount }: ProjectOverviewProps) {
         </h1>
         <p className="hero-description">
           Explore how a fitted model classifies a label in the UCI CDC Diabetes Health
-          Indicators dataset. The inputs are survey indicators—not clinical measurements—and
-          the output is not a diagnosis or a forecast.
+          Indicators dataset, based on U.S. survey data. The inputs are survey indicators—not
+          clinical measurements—and the model has not been validated for people in India.
         </p>
         <a className="button button-primary hero-action" href="#predict">
           Open the model workspace
@@ -68,7 +68,7 @@ function ProjectOverview({ featureCount }: ProjectOverviewProps) {
           </span>
         </div>
         <div className="visual-footnote">
-          <span>Features supplied by the local API schema</span>
+          <span>Features supplied by the backend API schema</span>
           <span aria-hidden="true">↗</span>
         </div>
       </aside>

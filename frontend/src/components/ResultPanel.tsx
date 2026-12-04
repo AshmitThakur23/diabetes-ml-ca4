@@ -23,12 +23,18 @@ function ResultPanel({ health, isSubmitting, response }: ResultPanelProps) {
         </div>
         <p className="eyebrow">Model output</p>
         <h3 id="result-title">Classification result</h3>
+        <p className="result-scope-note">
+          This reflects a historical U.S. survey label, not a medical test. The model has not
+          been validated for people in India. Class 1 combines prediabetes and diabetes in the
+          dataset; it does not mean you have either condition. Do not use this output for health
+          decisions.
+        </p>
 
         {isSubmitting ? (
           <div className="result-empty result-loading" role="status">
             <span className="loading-spinner" aria-hidden="true" />
-            <strong>Waiting for the local model</strong>
-            <p>The fitted pipeline is processing this request.</p>
+            <strong>Waiting for the backend model</strong>
+            <p>The backend's fitted pipeline is processing this request.</p>
           </div>
         ) : response ? (
           <div className="result-content" aria-live="polite">

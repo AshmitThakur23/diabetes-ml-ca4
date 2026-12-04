@@ -31,7 +31,7 @@ function Header({ isConnected, modelName }: HeaderProps) {
           aria-hidden="true"
         />
         <span className="status-copy">
-          <strong>{isConnected ? 'Local model ready' : 'Connecting to API'}</strong>
+          <strong>{isConnected ? 'Model ready' : 'Connecting to API'}</strong>
           <small>{isConnected ? modelName : 'Waiting for backend'}</small>
         </span>
       </div>

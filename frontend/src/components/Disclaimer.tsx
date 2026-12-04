@@ -5,9 +5,9 @@ function Disclaimer() {
         i
       </span>
       <p>
-        This is an academic machine-learning demonstration using historical survey data. It is
-        not a medical diagnosis, medical advice, or a substitute for professional testing or
-        consultation.
+        This educational demo uses historical U.S. survey data and has not been validated for
+        people in India. It is not a diagnosis or medical advice, and it cannot replace
+        professional testing or consultation.
       </p>
       <span className="disclaimer-tag">Educational use only</span>
     </aside>
