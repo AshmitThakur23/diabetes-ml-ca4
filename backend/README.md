@@ -22,10 +22,10 @@ From the project root in PowerShell:
 .\.venv\Scripts\python.exe -m uvicorn backend.app:app --host 127.0.0.1 --port 8000
 ```
 
-The local CORS allowlist contains only `http://localhost:5173`, the conventional
-Vite development origin for the planned React frontend. If that frontend uses
-a different origin, change the single `LOCAL_FRONTEND_ORIGIN` value in
-`backend/app.py`; do not replace it with a wildcard.
+The local CORS allowlist defaults to `http://localhost:5173`, the conventional
+Vite development origin. For a hosted frontend, set `FRONTEND_ORIGIN` to its
+exact HTTPS origin in the backend host's environment settings. The API allows
+only that origin; do not use a wildcard.
 
 ## Run tests
 

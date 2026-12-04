@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import logging
 import math
+import os
 import pickle
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
@@ -31,6 +32,9 @@ MODEL_PATH = MODELS_DIR / "model_pipeline.joblib"
 METADATA_PATH = MODELS_DIR / "model_metadata.json"
 SCHEMA_PATH = MODELS_DIR / "feature_schema.json"
 LOCAL_FRONTEND_ORIGIN = "http://localhost:5173"
+FRONTEND_ORIGIN = (
+    os.getenv("FRONTEND_ORIGIN", LOCAL_FRONTEND_ORIGIN).strip().rstrip("/")
+)
 DISCLAIMER = (
     "Educational survey-data model output; not a diagnosis, medical advice, "
     "clinical risk score, or prediction of future disease."
@@ -308,7 +312,7 @@ app = FastAPI(
 )
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[LOCAL_FRONTEND_ORIGIN],
+    allow_origins=[FRONTEND_ORIGIN],
     allow_credentials=False,
     allow_methods=["GET", "POST"],
     allow_headers=["Content-Type"],

@@ -55,6 +55,27 @@ def test_schema_returns_model_input_fields(client: TestClient) -> None:
     assert all(feature["description"] and feature["validation_rule"] for feature in body["features"])
 
 
+def test_cors_allows_only_the_configured_frontend_origin(client: TestClient) -> None:
+    allowed = client.options(
+        "/schema",
+        headers={
+            "Origin": api.FRONTEND_ORIGIN,
+            "Access-Control-Request-Method": "GET",
+        },
+    )
+    assert allowed.status_code == 200
+    assert allowed.headers["access-control-allow-origin"] == api.FRONTEND_ORIGIN
+
+    rejected = client.options(
+        "/schema",
+        headers={
+            "Origin": "https://unapproved.example",
+            "Access-Control-Request-Method": "GET",
+        },
+    )
+    assert "access-control-allow-origin" not in rejected.headers
+
+
 def test_valid_synthetic_prediction_has_finite_probabilities(client: TestClient) -> None:
     response = client.post("/predict", json=synthetic_payload())
     assert response.status_code == 200
