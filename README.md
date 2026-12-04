@@ -296,6 +296,11 @@ verified. See the [deployment guide](docs/DEPLOYMENT.md) for the service
 architecture and checks to repeat after future deployments. Hosting does not
 remove the model's U.S.-survey and non-clinical limitations.
 
+The frontend's Render Static Site build variable must be
+`VITE_API_BASE_URL=https://diabetes-ml-ca4.onrender.com`. If the UI displays a
+configuration warning, it is using a guarded fallback and the Static Site
+setting still needs correction.
+
 ## Documentation and citation
 
 - [CA4 requirement traceability](docs/CA4_RUBRIC_TRACEABILITY.md)

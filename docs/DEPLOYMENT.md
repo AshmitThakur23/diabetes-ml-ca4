@@ -33,8 +33,8 @@ and checks to use when reproducing or updating the deployment.
    the API does not train a model.
 4. Create a Static Site with `frontend/` as the root directory, build using
    `npm ci && npm run build`, and publish `dist/`. Set
-   `VITE_API_BASE_URL` to the actual API URL in the static site's build
-   environment.
+   `VITE_API_BASE_URL` to `https://diabetes-ml-ca4.onrender.com` in the
+   static site's build environment.
 5. Before deployment, configure the backend CORS allowlist for the exact
    static-site HTTPS origin, then redeploy the backend and test browser
    preflight and requests. The current production origin is
@@ -78,6 +78,13 @@ static host's build environment before building. Publish the contents of
 
 The frontend has no API secret. Do not add credentials to Vite environment
 variables or the client bundle.
+
+The production frontend has a guarded fallback to the paired Render API when
+`VITE_API_BASE_URL` is empty, points to the frontend itself, or points to a
+loopback address. It displays a configuration warning when using that fallback.
+Treat the warning as a deployment misconfiguration and correct the Static
+Site's build-time variable; the fallback prevents a same-origin 404 but is not
+a substitute for verified service configuration.
 
 ## Backend install and start
 

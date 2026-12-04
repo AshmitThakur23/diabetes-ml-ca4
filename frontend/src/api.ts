@@ -1,7 +1,29 @@
 import type { PredictionPayload, PredictionResponse } from './types'
 
+const LOCAL_API_BASE_URL = 'http://127.0.0.1:8000'
+const PRODUCTION_API_BASE_URL = 'https://diabetes-ml-ca4.onrender.com'
+const configuredApiBaseUrl = import.meta.env.VITE_API_BASE_URL?.trim() ?? ''
+const configuredApiUrl = configuredApiBaseUrl
+  ? new URL(configuredApiBaseUrl, window.location.origin)
+  : null
+const pointsToLocalMachine =
+  configuredApiUrl?.hostname === 'localhost' ||
+  configuredApiUrl?.hostname === '127.0.0.1' ||
+  configuredApiUrl?.hostname === '[::1]'
+const needsProductionFallback =
+  import.meta.env.PROD &&
+  (!configuredApiBaseUrl ||
+    configuredApiUrl?.origin === window.location.origin ||
+    pointsToLocalMachine)
+
+export const API_CONFIGURATION_WARNING = needsProductionFallback
+  ? `The production API URL is missing or points to this frontend or the local machine. Using the paired Render backend temporarily. Set VITE_API_BASE_URL to ${PRODUCTION_API_BASE_URL} in the frontend Static Site settings.`
+  : null
+
 export const API_BASE_URL = (
-  import.meta.env.VITE_API_BASE_URL?.trim() || 'http://127.0.0.1:8000'
+  needsProductionFallback
+    ? PRODUCTION_API_BASE_URL
+    : configuredApiBaseUrl || LOCAL_API_BASE_URL
 ).replace(/\/+$/, '')
 
 export class ApiError extends Error {

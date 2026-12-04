@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { API_BASE_URL, getJson } from './api'
+import { API_BASE_URL, API_CONFIGURATION_WARNING, getJson } from './api'
 import Disclaimer from './components/Disclaimer'
 import Footer from './components/Footer'
 import Header from './components/Header'
@@ -82,6 +82,12 @@ function App() {
       <main>
         <ProjectOverview featureCount={schema?.features.length ?? null} />
         <Disclaimer />
+
+        {API_CONFIGURATION_WARNING && (
+          <p className="example-notice" role="status">
+            {API_CONFIGURATION_WARNING}
+          </p>
+        )}
 
         <section className="workspace-section" id="predict" aria-labelledby="workspace-title">
           <div className="section-heading">
